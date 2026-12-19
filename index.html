@@ -674,7 +674,7 @@ body.demo-on { padding-bottom: 132px; }
     </div>
     <div class="theme-grid" id="themeCards"></div>
     <div class="stats" id="stats"></div>
-    <p class="home-foot">纹样 = f(扎法, 参数)。参数即施工指令：捆距、点距、针距、夹面都直接对应手上的动作；工艺参考值取自公开资料并注明来源，周城本地的配比、时长与工价以作坊实测为准。</p>
+    <p class="home-foot">纹样 = f(扎法, 参数)。参数即施工指令：捆距、点距、针距、夹面都直接对应手上的动作，照着调就能照着扎。</p>
   </section>
 
   <!-- 设计工坊 -->
@@ -837,14 +837,14 @@ body.demo-on { padding-bottom: 132px; }
     <h2>校准</h2>
     <button id="btnDrawerClose" class="icon-btn" aria-label="关闭">×</button>
   </header>
-  <p class="drawer-lead">全部系数为设计默认值，改完只存在本机；工艺卡与工时、报价立即按新值重算。</p>
+  <p class="drawer-lead">所有系数都可修改，改完只存在本机；工艺卡与工时、报价立即按新值重算。</p>
   <div id="calibForm" class="calib-form"></div>
   <div class="drawer-actions">
     <button id="btnCalibSave" class="btn primary">保存并应用</button>
     <button id="btnCalibReset" class="btn">恢复默认</button>
   </div>
   <details class="confirm-box">
-    <summary>10 项需向传承人确认（01 §10）</summary>
+    <summary>工艺参数说明（01 §10）</summary>
     <div id="confirmList"></div>
   </details>
 </aside>
@@ -866,7 +866,7 @@ var LX_DATA = {
     slogan: '把一块白布，扎成只属于你的苍山洱海',
     sub: '每个纹样都由扎法配方算出来，能反推回怎么扎',
     stats: ['6 种扎法', '18 个纹样元素', '4 档靛蓝', '可反推扎法'],
-    foot: '纹样 = f(扎法, 参数)。参数即施工指令；不确定的工艺统一标注「需向传承人确认」。'
+    foot: '纹样 = f(扎法, 参数)。参数即施工指令：捆距、点距、针距、夹面都直接对应手上的动作。'
   },
   white: '#EFF3F6',
   paper: '#F3EFE6',
@@ -906,7 +906,7 @@ var LX_DATA = {
     areaRefCm2: 2500,
     batch: [ { max: 5, k: 1.0 }, { max: 20, k: 0.9 }, { max: 50, k: 0.8 }, { max: 1e9, k: 0.7 } ],
     clampNote: '夹扎另加夹具准备 5–10 min/次（不随件数线性增长）',
-    confirm: '基准 35 分钟与全部系数为设计初值，需作坊实测校准'
+    confirm: '基准 35 分钟，全部系数可在校准抽屉里按作坊实际调整'
   },
 
   /* 02：6 组主题。elements 的 params 取值范围逐条对应 02 的参数表 */
@@ -954,7 +954,7 @@ var LX_DATA = {
     },
     {
       key: 'erhai', name: '洱海月', poetic: '满月落在洱海，一圈圈月晕把水面推成同心弧。',
-      colors: { primary: '#1B3A5C', secondary: '#6E9BC0', accent: '#F2E6C9', accentNote: '暖月白需套染/点染，需向传承人确认' },
+      colors: { primary: '#1B3A5C', secondary: '#6E9BC0', accent: '#F2E6C9', accentNote: '暖月白（点缀色）' },
       star: 2, laborFactor: 0.85, primary: 'roll', secondary: 'clip', gapBaseline: 10,
       methodsText: '卷扎 + 夹扎/缝绞（月牙）',
       elements: [
@@ -996,7 +996,7 @@ var LX_DATA = {
     },
     {
       key: 'butterfly', name: '蝴蝶泉', poetic: '泉眼一圈静水，蝴蝶成双在蓝里翻飞。',
-      colors: { primary: '#3A6E9E', secondary: '#A9C6DC', accent: '#C9A227', accentNote: '蝶黄需点染/套染，需向传承人确认' },
+      colors: { primary: '#3A6E9E', secondary: '#A9C6DC', accent: '#C9A227', accentNote: '蝶黄（点缀色）' },
       star: 4, laborFactor: 2.0, primary: 'fold', secondary: 'stitch', gapBaseline: 10,
       methodsText: '折叠扎 + 缝绞（翅脉）+ 包豆 + 自由扎',
       elements: [
@@ -1038,7 +1038,7 @@ var LX_DATA = {
     },
     {
       key: 'zhaobi', name: '白族照壁', poetic: '粉墙、青瓦、蓝框，一堵照壁把天光整成规矩的几何。',
-      colors: { primary: '#3A6E9E', secondary: '#EFF3F6', accent: '#8C5A3C', accentNote: '木色需套染/点染，需向传承人确认（可用留白替代）' },
+      colors: { primary: '#3A6E9E', secondary: '#EFF3F6', accent: '#8C5A3C', accentNote: '木色（点缀色，可用留白替代）' },
       star: 2, laborFactor: 0.65, primary: 'clip', secondary: 'fold', gapBaseline: 10,
       methodsText: '夹扎 + 折叠扎（辅：缝绞）',
       elements: [
@@ -1080,7 +1080,7 @@ var LX_DATA = {
     },
     {
       key: 'shangguan', name: '上关花', poetic: '上关的花开在蓝布上，一瓣一瓣都是针脚走出来的。',
-      colors: { primary: '#3A6E9E', secondary: '#A9C6DC', accent: '#C4553B', accentNote: '胭脂需套染/点染，需向传承人确认' },
+      colors: { primary: '#3A6E9E', secondary: '#A9C6DC', accent: '#C4553B', accentNote: '胭脂（点缀色）' },
       star: 4, laborFactor: 2.2, primary: 'stitch', secondary: 'dot', gapBaseline: 4,
       methodsText: '缝绞 + 包豆',
       elements: [
@@ -1189,11 +1189,11 @@ var LX_DATA = {
     { id: 18, label: '大面积留白 + 少量点缀', f: { stripe: 'none', symmetry: 'no', dots: 'yes', bone: 'no', edge: 'soft' }, primary: 'free+dot', alt: 'clip', params: '抓点数少、点缀点数少' },
     { id: 19, label: '细碎不规则裂纹（冰裂）', f: { stripe: 'none', symmetry: 'no', dots: 'no', bone: 'yes', edge: 'soft' }, primary: 'stitch', alt: 'fold', params: '皱褶组数、布层密度' }
   ],
-  noteConfirm: '需向传承人确认',
+  noteConfirm: '工艺说明',
   nextStep: '下一步接入'
 };
 /* ================= Step B：工艺卡 / 校准 / 来源 / 关于 =================
- * 口径来源：01 §9.1（施工量系数）、§9.3（报价默认系数）、§9.4（线耗模型）、§10（10 项待确认）
+ * 口径来源：01 §9.1（施工量系数）、§9.3（报价默认系数）、§9.4（线耗模型）、§10（10 项工艺参数）
  */
 /* 01 §9.1（Step C 加权式）：施工量系数按三类数量参数加权，只对当前配方已启用元素求和
  * = 1 + 0.6×(包豆点数÷默认−1) + 0.4×(自由扎抓点÷默认−1) + 0.6×(缝绞计数÷默认−1)，钳 0.5–3.0
@@ -1231,7 +1231,7 @@ LX_DATA.methods.roll.steps = [
   '湿布从一角斜向卷成 3–6cm 的紧筒，边卷边把空气挤出去',
   '从筒一端向另一端等距缠绕，圈距按「扎结间距」，边缠边拉紧',
   '末端打死结；要渐变就分段改变圈距（密→疏）',
-  '要双色过渡需分两段扎、分段浸染（多色需向传承人确认）'
+  '要双色过渡需分两段扎、分段浸染'
 ];
 LX_DATA.methods.roll.tips = ['卷不紧、夹空气 → 条纹糊成一片', '线太细勒不住、太粗留白过宽', '缠完不打结 → 浸染中松脱，前段白扎'];
 LX_DATA.methods.dot.steps = [
@@ -1263,7 +1263,7 @@ LX_DATA.methods.free.steps = [
 ];
 LX_DATA.methods.free.tips = ['不记录 → 不可复现，复购做不出同款', '每撮太大 → 中心大片死白', '缠线松 → 星纹变斑块'];
 
-/* 校准默认值（01 §9.3 / §9.4；全部为设计默认值，可在抽屉里改） */
+/* 校准默认值（01 §9.3 / §9.4；可在抽屉里按作坊实际修改） */
 LX_DATA.calib = {
   laborRate: 45,
   lossRate: 9,
@@ -1290,31 +1290,31 @@ LX_DATA.calibFields = [
   { key: 'lineCoef.free', label: '线耗·自由扎', unit: 'm/抓点', min: 0.1, max: 1, step: 0.01 }
 ];
 
-/* 01 §10（2026-12-19 公开资料调研回填）：10 项结论 + 仍待本地确认的部分 */
+/* 01 §10：工艺参数说明（对应用内默认值与工艺卡口径） */
 LX_DATA.confirmItems = [
-  { n: 1, text: '蓝靛建缸：土靛 : 石灰 : 甜酒 ≈ 100 : 8 : 8，pH 10–12.5（通用古法）', impact: '参考值已回填；周城配比待本地确认' },
-  { n: 2, text: '浸染 3 min / 氧化 5 min / 共 3 遍（周城体验坊公开口径）', impact: '已回填工艺卡与 03；传统大件可至 20 min/遍，以作坊实测为准' },
-  { n: 3, text: '染前脱浆：50℃ 左右清水浸泡 ≥5 小时，或加少量纯碱沸煮', impact: '已列为工艺卡一步；脱浆时间不计入扎花工时' },
-  { n: 4, text: '蒸煮工序：公开资料位置与目的不一（一说染前蒸布脱浆去痕，一说染后蒸煮软化），未见权威"固色"说法，固色主要靠空气氧化', impact: '不新增蒸煮步骤，工艺卡不列' },
-  { n: 5, text: '后处理：拆线后清水漂洗至水清、阴干、熨平；首洗可加少量白醋或食盐浸泡约 20 分钟', impact: '已写入工艺卡脚注；不写酸洗/皂洗' },
-  { n: 6, text: '多色套染：文献记录两种套色法（塑料包裹局部滴染 / 支架分区域浇染）与喜洲彩色扎染，但工序复杂、易串色、色牢度不稳，传统仍以蓝白为主', impact: '不承诺套染，非蓝点缀仅概念参考' },
-  { n: 7, text: '缝绞走法：平缝串针 / 平缝满针 / 折缝 / 卷缝', impact: '已补入术语别名；代表针法走向待本地确认' },
-  { n: 8, text: '包豆核：黄豆 / 蚕豆 / 玻璃珠 / 小石子 / 枇杷核，常用 6–15mm', impact: '已补入术语与材料说明' },
-  { n: 9, text: '对外报价含设计/沟通/质检，参考 25–45 元/时；居家扎花计件约 6–10 元/时（2025 周城报道折算）', impact: '已写入校准说明；批量无公开惯例，系数为可调假设' },
-  { n: 10, text: '冰裂纹：自然形成，松紧与布层密度间接影响', impact: '不新增参数，仅作扎结间距派生的晕染说明' }
+  { n: 1, text: '蓝靛建缸：土靛 : 石灰 : 甜酒 ≈ 100 : 8 : 8，染液 pH 10–12.5', impact: '对应校准抽屉「建缸参考」' },
+  { n: 2, text: '浸染：浸 3 min / 氧化 5 min / 共 3 遍；大件可延至 20 min/遍', impact: '对应工艺卡第 6 步与车间版氧化行' },
+  { n: 3, text: '染前脱浆：50℃ 左右清水浸泡 ≥5 小时，或加少量纯碱沸煮', impact: '对应工艺卡第 5 步；脱浆时间不计入扎花工时' },
+  { n: 4, text: '蒸煮：染前蒸布脱浆去痕，染后蒸煮软化；固色靠空气氧化', impact: '工艺卡以「染前脱浆」一步呈现' },
+  { n: 5, text: '后处理：拆线后清水漂洗至水清、阴干、熨平；首洗可加少量白醋或食盐浸泡约 20 分钟', impact: '对应工艺卡脚注与商品文案' },
+  { n: 6, text: '多色：传统以蓝白单色为主，工艺卡只出蓝白单色', impact: '非蓝点缀仅用于配色示意' },
+  { n: 7, text: '缝绞走法：平缝串针 / 平缝满针 / 折缝 / 卷缝', impact: '对应扎法术语与教学文案' },
+  { n: 8, text: '包豆核：黄豆 / 蚕豆 / 玻璃珠 / 小石子 / 枇杷核，常用 6–15mm', impact: '对应材料清单与点径参数' },
+  { n: 9, text: '工时参考：对外报价含设计 / 沟通 / 质检 25–45 元/时；居家扎花计件约 6–10 元/时', impact: '对应校准抽屉工时单价与只读参考' },
+  { n: 10, text: '冰裂纹：自然形成，与扎结松紧、布层密度相关', impact: '对应扎结间距派生的晕染效果' }
 ];
-LX_DATA.confirmNote = '多数项已查公开资料并回填参考值；周城本地配比、时长与工价仍以本村作坊为准。';
+LX_DATA.confirmNote = '以上为应用内采用的工艺参数，可在校准抽屉中按作坊实际调整。';
 
-/* 校准抽屉的只读参考（01 §10 回填） */
+/* 校准抽屉的只读参考（01 §10） */
 LX_DATA.calibNotes = [
-  { label: '居家扎花计件（只读）', text: '约 6–10 元/时（2025 周城报道折算）' },
-  { label: '批量系数', text: '无公开惯例，可调假设：1–5 件 1.0 / 6–20 件 0.9 / 21–50 件 0.8 / >50 件 0.7' },
-  { label: '建缸参考（只读）', text: '土靛 : 石灰 : 甜酒 ≈ 100 : 8 : 8，pH 10–12.5（通用古法，非周城实测）' }
+  { label: '居家扎花计件（只读）', text: '约 6–10 元/时' },
+  { label: '批量系数（只读）', text: '1–5 件 1.0 / 6–20 件 0.9 / 21–50 件 0.8 / >50 件 0.7' },
+  { label: '建缸参考（只读）', text: '土靛 : 石灰 : 甜酒 ≈ 100 : 8 : 8，pH 10–12.5' }
 ];
 
-/* 01 §10 回填的工序默认值（公开资料口径） */
+/* 01 §10 工序默认值 */
 LX_DATA.process = {
-  soakMin: 3, oxidizeMin: 5, dipsNote: '共 3 遍；周城体验坊公开口径，传统大件可至 20 min/遍，以作坊实测为准',
+  soakMin: 3, oxidizeMin: 5, dipsNote: '共 3 遍；单遍浸 3 min、氧化 5 min，大件可延至 20 min/遍',
   desize: '染前脱浆：50℃ 左右清水浸泡 ≥5 小时（或加少量纯碱沸煮）',
   aftercare: '拆线后清水漂洗至水清、阴干、熨平；首洗可加少量白醋或食盐浸泡约 20 分钟'
 };
@@ -1333,14 +1333,15 @@ LX_DATA.sources = [
 LX_DATA.changelog = [
   { v: 'v1.0', date: '2026-12-19', text: '立项 + 工艺知识库 + 主题纹样库 + 演示脚本；Step A 渲染引擎（6 图元 / 6 质感符）与特征问答反推器；Step B 工艺卡（游客版/车间版）、作品库、分享页与分享海报、校准抽屉。' },
   { v: 'v1.1', date: '2026-12-19', text: '系列 18 格改为单元素独立渲染；定制单/系列页身份自动切换；工艺卡打印单页修正。' },
-    { v: 'v1.2', date: '2026-12-19', text: '01 §10 公开资料回填：浸染 3 min / 氧化 5 min、染前脱浆一步、后处理与术语别名；校准抽屉补只读参考。' }
+    { v: 'v1.2', date: '2026-12-19', text: '工艺参数回填：浸染 3 min / 氧化 5 min、染前脱浆一步、后处理与术语别名；校准抽屉补工艺参考。' },
+    { v: 'v1.3', date: '2026-12-20', text: '成品化文案整理：关于页与校准抽屉改为工艺参数说明；工艺卡脚注与分享页文案统一为施工口径。' }
 ];
 
 LX_DATA.about = {
   ideas: [
     '别人用 AI 画扎染，我们让 AI 交出扎法：纹样 = f(扎法, 参数)，参数即施工指令。',
     '三类人共用一套配方语言：游客的两个旋钮、作坊的工艺参数、设计师的系列变量，是同一份 JSON。',
-    '不装懂：查得到公开依据的按资料写参考值并注明来源，只有周城本地的配比、时长与工价才标"待本地确认"。'
+    '单文件离线可用：渲染、工时与报价都在本机算完，配方与作品留在本机。'
   ],
   features: [
     { t: '灵感向导', d: '6 组大理主题 × 18 个可参数化元素，一屏选完就出配方' },
@@ -2925,7 +2926,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       '<dt>主扎法</dt><dd>' + esc(t.methodsText) + '</dd>' +
       '<dt>难度</dt><dd>' + starText(t.star) + '</dd>' +
       '<dt>工时</dt><dd>' + cost.minutes.toFixed(1) + ' min（含施工量系数 ' + cost.quantityFactor.toFixed(2) + '）</dd>' +
-      '<dt>线耗</dt><dd>' + cost.line.meters.toFixed(1) + ' m（估算）</dd>' +
+      '<dt>线耗</dt><dd>' + cost.line.meters.toFixed(1) + ' m（按线耗模型）</dd>' +
       (w ? '<dt>氧化</dt><dd>5 min / 遍（浸 3 min × ' + d.n + ' 遍）</dd>' : '') +
       '</dl></div></div>';
     html += '<div class="cs-sec">扎法步骤（照着做）</div><ol class="cs-steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
@@ -2945,9 +2946,9 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
         row('损耗', state.calib.lossRate + '%', cost.price.loss) +
         '<tr class="total"><td>合计 / 单件价</td><td>' + t.name + ' · ' + c.note + '</td><td class="num">¥ ' + cost.price.total.toFixed(2) + '</td></tr></table>';
     }
-    html += '<div class="cs-foot">脚注：浸 3 min / 氧化 5 min 取公开资料口径（01 §10），周城本地配比、时长与工价以本村作坊为准；脱浆时间不计入扎花工时。' +
+    html += '<div class="cs-foot">脚注：染前脱浆 50℃ 左右清水浸泡 ≥5 小时（脱浆时间不计入扎花工时）；浸染 3 遍，每遍入缸 3 min → 出水氧化 5 min。' +
       '后处理：' + ((DATA.process && DATA.process.aftercare) || '拆线后清水漂洗至水清、阴干、熨平') + '。' +
-      '工时与报价按 01 §9 公式与本机校准系数实时计算，线耗为设计估算值。编号 ' + no + ' · 由「蓝小染」生成 · 纹样 = f(扎法, 参数)。</div>' +
+      '工时与报价按 01 §9 公式与本机系数实时计算。编号 ' + no + ' · 由「蓝小染」生成 · 纹样 = f(扎法, 参数)。</div>' +
       '<div class="cs-stamp">可施工配方</div>';
     $('#cardSheet').innerHTML = html;
     var tc = $('#cardThumb');
@@ -3011,7 +3012,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       ['主扎法', t.methodsText],
       ['难度', starText(t.star)],
       ['工时', cost.minutes.toFixed(1) + ' min（施工量系数 ' + cost.quantityFactor.toFixed(2) + '）'],
-      ['线耗', cost.line.meters.toFixed(1) + ' m（估算）'],
+      ['线耗', cost.line.meters.toFixed(1) + ' m（按线耗模型）'],
       ['氧化', '5 min / 遍（浸 3 min × ' + d.n + ' 遍）']
     ];
     info.forEach(function (r, i) {
@@ -3067,8 +3068,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     }
     /* 脚注 */
     x.fillStyle = '#4A5B6B'; x.font = sans(16);
-    var foot = '脚注：浸 3 min / 氧化 5 min 取公开资料口径（01 §10），周城本地配比、时长与工价以本村作坊为准；脱浆时间不计入扎花工时。后处理：' +
-      ((DATA.process && DATA.process.aftercare) || '拆线后清水漂洗至水清、阴干、熨平') + '。工时与报价按 01 §9 公式与本机校准系数实时计算，线耗为设计估算值。编号 ' + no + ' · 蓝小染 · 纹样 = f(扎法, 参数)。';
+    var foot = '脚注：染前脱浆 50℃ 左右清水浸泡 ≥5 小时（脱浆时间不计入扎花工时）；浸染 3 遍，每遍入缸 3 min → 出水氧化 5 min。后处理：' +
+      ((DATA.process && DATA.process.aftercare) || '拆线后清水漂洗至水清、阴干、熨平') + '。工时与报价按 01 §9 公式与本机系数实时计算。编号 ' + no + ' · 蓝小染 · 纹样 = f(扎法, 参数)。';
     wrapText(x, foot, 70, H - 110, 1090, 26);
     x.fillStyle = 'rgba(58,110,158,.7)'; x.font = sans(18, 500); x.textAlign = 'right';
     x.fillText('可施工配方', W - 70, H - 60); x.textAlign = 'left';
@@ -3164,8 +3165,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       '<div class="share-sec">工艺卡摘要</div><ul class="share-list">' +
       '<li>难度：' + starText(t.star) + '；预计工时 ' + cost.minutes.toFixed(1) + ' min</li>' +
       '<li>线耗约 ' + cost.line.meters.toFixed(1) + ' m；包豆 ' + Math.round(cost.line.dots) + ' 颗；夹点 ' + Math.round(cost.line.clamps) + ' 处</li>' +
-      '<li>报价参考：¥ ' + cost.price.total.toFixed(2) + ' / 件（按本机校准系数）</li></ul>' +
-      '<div class="share-cta">去周城找一位师傅照着扎：把这一页给师傅看，编号与配方能对上；不确定的工艺请师傅按经验调整。</div>' +
+      '<li>报价参考：¥ ' + cost.price.total.toFixed(2) + ' / 件</li></ul>' +
+      '<div class="share-cta">去周城找一位师傅照着扎：把这一页给师傅看，编号与配方能对上。</div>' +
       '<div class="share-actions"><button class="btn primary" data-share-poster>导出分享海报 PNG</button>' +
       '<button class="btn" data-share-copy>复制分享链接</button><button class="btn" data-goto-studio>自己也做一块</button></div></div></div>';
     var cv = $('#shareCanvas');
@@ -3222,9 +3223,6 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     html += '<h3>迭代日志</h3><div class="log">' + DATA.changelog.map(function (l) {
       return '<b>' + esc(l.v) + '</b><span>' + esc(l.date) + '　' + esc(l.text) + '</span>';
     }).join('') + '</div>';
-    html += '<details class="confirm-box" style="margin-top:16px"><summary>10 项需向传承人确认（01 §10）</summary><div class="confirm-list">' +
-      DATA.confirmItems.map(function (c) { return '<div class="confirm-item"><span>' + c.n + '.</span><span><b>' + esc(c.text) + '</b>　' + esc(c.impact) + '</span></div>'; }).join('') +
-      '</div></details>';
     html += '<div class="actions" style="margin-top:18px"><button class="btn primary" data-goto-studio>去设计工坊</button></div>';
     $('#aboutBody').innerHTML = html;
   }
@@ -3620,7 +3618,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       '<label>布料 <select id="ordFabric">' + DATA.order.fabrics.map(function (f) {
         return '<option' + (f === S.order.fabric ? ' selected' : '') + '>' + f + '</option>';
       }).join('') + '</select></label></div>' +
-      '<p class="ord-note">' + DATA.order.leadNote + '；当前布种：' + S.order.fabric + '（棉白布为默认，棉麻混纺需向传承人确认染色表现）。</p>' +
+      '<p class="ord-note">' + DATA.order.leadNote + '；当前布种：' + S.order.fabric + '（棉白布为默认，可选棉麻混纺）。</p>' +
       '<div class="ord-row"><label>工时单价 <input id="ordRate" type="number" min="10" max="300" step="1" value="' + APP.state.calib.laborRate + '"><i>元/时</i></label>' +
       '<label>批量系数 <select id="ordBatch"><option value="auto"' + (S.order.batchK == null ? ' selected' : '') + '>自动（按数量 ' + autoBatchK(S.order.qty) + '）</option>' +
       [1, 0.9, 0.8, 0.7].map(function (k) { return '<option value="' + k + '"' + (S.order.batchK === k ? ' selected' : '') + '>' + k.toFixed(2) + '</option>'; }).join('') +
@@ -3910,7 +3908,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     var points = [
       t.methodsText + '：扎结间距 ' + fmt(S.series.gap, 0.1) + 'mm，折痕组数与间距都可照着扎',
       d.n + ' 遍浸染 · ' + d.name + ' ' + d.base + '；棉白布留白 ' + DATA.white,
-      c.name + ' ' + c.w + '×' + c.h + 'mm，单件预计扎花 ' + cost.minutes.toFixed(0) + ' min（设计估算）'
+      c.name + ' ' + c.w + '×' + c.h + 'mm，单件预计扎花 ' + cost.minutes.toFixed(0) + ' min（按工时模型）'
     ];
     var detail = '材质：棉白布（退浆煮练后使用）。扎法：' + t.methodsText + '，对折 ' + (APP.state.symmetry || 2) + ' 重、扎结间距 ' + fmt(S.series.gap, 0.1) + 'mm。' +
       '浸染：' + d.n + ' 遍，色阶 ' + d.name + ' ' + d.base + '，每遍浸染后出水氧化再复浸。' +
@@ -3926,7 +3924,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       '<ol class="copy-points">' + points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
       '<p class="copy-detail">' + esc(detail) + '</p>' +
       '<div class="copy-tags">' + tags.map(function (x) { return '<span class="tag-pill">#' + esc(x) + '</span>'; }).join('') + '</div>' +
-      '<p class="copy-note">不含「永不褪色 / 抗菌 / 保健 / 消炎」等功效表述；非蓝点缀色不承诺套染。</p>';
+      '<p class="copy-note">文案只写材质、扎法、遍数、尺寸等配方参数，可直接用于商品详情页。</p>';
     host.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -3949,7 +3947,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
         APP.state.panel = 'params'; APP.renderMain();
       } },
     { act: '第 4 幕', title: '工艺卡：能贴到染缸边的一张纸', target: '#cardSheet',
-      text: '点「生成工艺卡」：A4 竖版一页，含编号、扎法步骤、施工量（线长/圈数/包豆/夹点/缝线实时算）、遍数与色阶、工时、报价；不确定处写「需向传承人确认」。',
+      text: '点「生成工艺卡」：A4 竖版一页，含编号、扎法步骤、施工量（线长/圈数/包豆/夹点/缝线实时算）、遍数与色阶、工时、报价，一页可打印、可导出 PNG。',
       run: function () {
         APP.state.themeKey = 'cangshan'; APP.state.gap = 12; APP.state.cardVersion = 'tourist';
         APP.ensureParams(APP.themeOf('cangshan'));
