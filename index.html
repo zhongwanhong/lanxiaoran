@@ -631,9 +631,428 @@ body.demo-on { padding-bottom: 132px; }
   .wizard-foot .btn { flex: 1; }
 }
 
+/* ================= 登录与角色（auth- 前缀） ================= */
+[hidden] { display: none !important; }
+body.is-locked { overflow: hidden; }
+
+.auth-screen {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background:
+    radial-gradient(1100px 620px at 12% -10%, #fbf8f1 0%, rgba(251,248,241,0) 60%),
+    radial-gradient(900px 520px at 100% 0%, #e9f0f5 0%, rgba(233,240,245,0) 58%),
+    var(--paper);
+  opacity: 0; pointer-events: none; transition: opacity var(--t-mid) ease;
+}
+.auth-screen.is-open { opacity: 1; pointer-events: auto; }
+.auth-brand {
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  padding: 8vh 7vw; border-right: 1px solid var(--line);
+}
+.auth-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7fa5c4, var(--indigo-deep));
+  box-shadow: 0 0 0 6px rgba(58, 110, 158, .12);
+}
+.auth-logo { font-size: clamp(46px, 7vw, 84px); line-height: 1; letter-spacing: .04em; margin: 6px 0 2px; }
+.auth-sub { font-size: 16px; color: var(--ink-soft); letter-spacing: .06em; }
+.auth-formula { font-size: 13.5px; color: var(--indigo); letter-spacing: .16em; margin-top: 4px; }
+.auth-demo { align-self: flex-start; margin-top: 22px; background: transparent; border: 1px solid var(--line); }
+.auth-card {
+  align-self: center; justify-self: center; width: min(430px, 86vw);
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 26px 24px 20px; box-shadow: 0 24px 60px rgba(20, 33, 46, .14);
+}
+.auth-title { font-size: 22px; margin-bottom: 14px; }
+.auth-roles { display: grid; gap: 8px; margin-bottom: 14px; }
+.auth-role {
+  text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px;
+  padding: 10px 12px; display: grid; gap: 2px;
+  transition: border-color var(--t-fast) ease, background var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+.auth-role b { font-size: 14px; }
+.auth-role span { font-size: 12px; color: var(--ink-soft); }
+.auth-role:hover { border-color: rgba(58, 110, 158, .5); }
+.auth-role.is-active { border-color: var(--indigo); background: rgba(58, 110, 158, .07); box-shadow: 0 0 0 2px rgba(58, 110, 158, .12); }
+.auth-shake { animation: authShake .36s ease; }
+@keyframes authShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.auth-field { display: grid; gap: 4px; margin-bottom: 10px; }
+.auth-field label { font-size: 12.5px; color: var(--ink-soft); }
+.auth-field input {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  padding: 9px 11px; font-size: 14px; color: var(--ink);
+}
+.auth-field input.is-error { border-color: #c4553b; box-shadow: 0 0 0 3px rgba(196, 85, 59, .14); }
+.auth-pass { position: relative; }
+.auth-pass input { padding-right: 58px; }
+.auth-eye {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--indigo); font-size: 12px; padding: 4px 8px; border-radius: 8px;
+}
+.auth-eye:hover { background: rgba(58, 110, 158, .1); }
+.auth-link {
+  border: 0; background: transparent; color: var(--indigo); font-size: 12.5px;
+  padding: 2px 0; text-decoration: underline; text-underline-offset: 3px;
+}
+.auth-err { min-height: 18px; font-size: 12.5px; color: #c4553b; margin: 6px 0 8px; }
+.auth-enter { width: 100%; padding: 10px 0; font-size: 15px; }
+.auth-note { font-size: 11px; color: var(--ink-soft); margin-top: 10px; line-height: 1.6; }
+
+.role-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(58, 110, 158, .12); color: var(--indigo-deep); font-size: 12.5px; font-weight: 600;
+  border: 1px solid rgba(58, 110, 158, .2);
+}
+.role-welcome {
+  max-width: 1100px; margin: 0 auto 10px; padding: 9px 14px; border-radius: 12px;
+  background: rgba(58, 110, 158, .08); border: 1px solid rgba(58, 110, 158, .16);
+  color: var(--indigo-deep); font-size: 13px;
+}
+.placeholder-card {
+  max-width: 720px; margin: 6vh auto; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 34px 30px; text-align: center; box-shadow: 0 10px 30px rgba(20, 33, 46, .06);
+}
+.placeholder-card h2 { font-size: 26px; margin-bottom: 10px; }
+.placeholder-card p { color: var(--ink-soft); font-size: 13.5px; }
+.placeholder-card .actions { justify-content: center; margin-top: 16px; }
+.filter-sep { width: 1px; height: 18px; background: var(--line); display: inline-block; margin: 0 4px; }
+
+@media (max-width: 880px) {
+  .auth-screen { grid-template-columns: 1fr; overflow: auto; }
+  .auth-brand { padding: 8vh 8vw 4vh; border-right: 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .auth-logo { font-size: clamp(40px, 12vw, 64px); }
+  .auth-card { margin: 4vh auto 8vh; }
+}
+@media (max-width: 560px) {
+  .auth-brand { padding: 6vh 7vw 3vh; }
+  .auth-card { width: 92vw; padding: 20px 16px 16px; }
+  .role-welcome { font-size: 12px; }
+}
+/* ---------- 扎染小铺（选购） ---------- */
+.cart-entry { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.cart-badge {
+  font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--indigo-deep); color: #fff; font-size: 11px; line-height: 18px; text-align: center;
+}
+.cart-badge.is-zero { background: rgba(20, 33, 46, 0.18); color: var(--ink-soft); }
+
+.shop-wrap { padding: 26px 0 60px; }
+.shop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
+.shop-head h2 { font-size: clamp(28px, 4vw, 40px); }
+.shop-head p { margin-top: 6px; max-width: 620px; font-size: 13.5px; color: var(--ink-soft); }
+.shop-head .btn { flex: none; }
+.shop-filters { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; }
+.shop-filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 0; }
+.shop-filter-label { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.08em; min-width: 34px; }
+.shop-filter-bottom { justify-content: space-between; border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 10px; }
+.mini-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-soft); }
+.mini-field select { font-family: inherit; font-size: 13px; color: var(--ink); border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 8px; }
+.shop-search { width: 240px; max-width: 100%; font-family: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.shop-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .18s ease, transform .18s ease; }
+.shop-card:hover { box-shadow: 0 12px 26px rgba(20, 33, 46, .1); transform: translateY(-2px); }
+.shop-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #f6f2e8; aspect-ratio: 1 / 1; overflow: hidden; }
+.shop-thumb canvas { width: 100%; height: 100%; display: block; }
+.shop-tag { position: absolute; left: 8px; top: 8px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 253, 248, .92); color: var(--ink); border: 1px solid var(--line); }
+.shop-tag.tag-热卖 { background: #f3e3cf; border-color: #dcc09c; }
+.shop-tag.tag-新品 { background: #dfe9f1; border-color: #b4c9db; }
+.shop-tag.tag-经典 { background: #eeeadf; }
+.shop-tag.tag-小尺寸 { background: #e6eee6; border-color: #bcd0bc; }
+.shop-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; }
+.shop-name { border: 0; background: transparent; padding: 0; text-align: left; font-size: 15px; font-weight: 600; color: var(--ink); }
+.shop-name:hover { color: var(--indigo-deep); }
+.shop-meta { font-size: 12px; color: var(--ink-soft); }
+.shop-price { font-size: 17px; font-weight: 700; color: var(--indigo-deep); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.shop-price i { font-style: normal; font-size: 10.5px; font-weight: 400; color: var(--ink-soft); }
+.shop-stock { font-size: 11.5px; color: var(--ink-soft); }
+.shop-actions { display: flex; gap: 6px; margin-top: 6px; }
+.shop-actions .btn { flex: 1; padding: 7px 6px; font-size: 12.5px; white-space: nowrap; }
+.btn.mini { padding: 6px 10px; font-size: 12.5px; }
+.shop-empty { text-align: center; padding: 50px 0; color: var(--ink-soft); font-size: 14px; }
+.shop-empty .btn { margin-top: 12px; }
+
+/* ---------- 商品详情 / 购物袋 抽屉 ---------- */
+.cart-mask { position: fixed; inset: 0; background: rgba(20, 33, 46, .32); z-index: 80; opacity: 1; transition: opacity .2s ease; }
+.cart-mask.is-hidden { display: none !important; }
+.shop-detail {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(440px, 92vw); background: var(--paper-2);
+  z-index: 84; padding: 18px 18px 24px; overflow-y: auto; box-shadow: -18px 0 40px rgba(20, 33, 46, .16);
+  display: flex; flex-direction: column;
+}
+.shop-detail.is-hidden { display: none !important; }
+.shop-detail-close { position: absolute; right: 14px; top: 14px; z-index: 2; }
+.detail-thumb { border-radius: 12px; overflow: hidden; background: #f6f2e8; margin-bottom: 10px; }
+.detail-thumb canvas { width: 100%; height: auto; display: block; }
+.detail-name { font-size: 22px; margin-bottom: 6px; }
+.detail-story { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+.detail-spec { display: grid; grid-template-columns: 74px 1fr; gap: 5px 10px; margin: 14px 0 4px; font-size: 13px; }
+.detail-spec dt { color: var(--ink-soft); }
+.detail-spec dd { margin: 0; color: var(--ink); }
+.detail-actions { display: flex; gap: 8px; margin-top: 16px; }
+.detail-actions .btn { flex: 1; padding: 10px 8px; font-size: 13px; }
+
+.cart-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(400px, 94vw); background: var(--paper-2);
+  z-index: 84; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(20, 33, 46, .16);
+}
+.cart-drawer.is-hidden { display: none !important; }
+.cart-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.cart-head b { font-size: 17px; }
+.cart-body { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.cart-empty { text-align: center; padding: 56px 0; color: var(--ink-soft); font-size: 13.5px; }
+.cart-empty .btn { margin-top: 12px; }
+.cart-row { display: grid; grid-template-columns: 64px 1fr 26px; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); align-items: start; }
+.cart-thumb { width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--line); }
+.cart-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cart-info b { font-size: 13.5px; }
+.cart-info span { font-size: 11.5px; color: var(--ink-soft); }
+.cart-unit { font-size: 11.5px; color: var(--ink-soft); }
+.cart-qty { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.cart-qty i { font-style: normal; min-width: 18px; text-align: center; font-size: 13px; }
+.mini-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 24px; height: 24px; line-height: 1; font-size: 13px; padding: 0; }
+.mini-btn:disabled { opacity: .4; cursor: not-allowed; }
+.cart-sub { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.cart-remove { border: 0; background: transparent; color: var(--ink-soft); font-size: 16px; padding: 0; line-height: 1; }
+.cart-remove:hover { color: #a33; }
+.cart-summary { border-top: 1px solid var(--line); padding: 12px 16px 16px; background: var(--card); }
+.cart-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-soft); padding: 2px 0; }
+.cart-line b { color: var(--ink); }
+.cart-line.total { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 8px; font-size: 15px; }
+.cart-line.total b { color: var(--indigo-deep); font-size: 20px; }
+.cart-hint { font-size: 11.5px; color: var(--ink-soft); text-align: right; padding-bottom: 4px; }
+.cart-checkout { width: 100%; margin-top: 10px; padding: 11px; }
+
+/* ---------- 结算确认 ---------- */
+.checkout-modal {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -46%); width: min(360px, 92vw);
+  background: var(--paper-2); border-radius: 16px; padding: 20px 18px 16px; z-index: 90;
+  box-shadow: 0 24px 60px rgba(20, 33, 46, .24); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+}
+.checkout-modal.is-open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.checkout-modal h3 { font-size: 19px; margin-bottom: 10px; }
+.checkout-line { font-size: 13.5px; color: var(--ink-soft); padding: 3px 0; }
+.checkout-line b { color: var(--ink); }
+.checkout-total { color: var(--indigo-deep) !important; font-size: 19px; }
+.checkout-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-soft); }
+.checkout-actions { display: flex; gap: 8px; margin-top: 16px; }
+.checkout-actions .btn { flex: 1; padding: 9px; }
+
+/* ---------- 订单 ---------- */
+.orders-wrap { padding: 26px 0 60px; }
+.orders-wrap h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 10px; }
+#ordersTabs { margin-bottom: 16px; }
+#ordersTabs.is-hidden { display: none !important; }
+.order-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+.order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.order-no { font-family: "Consolas", monospace; font-size: 13.5px; }
+.order-time { margin-left: 10px; font-size: 11.5px; color: var(--ink-soft); }
+.order-st { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.order-st.st-pending { background: #f7e7d2; color: #8a5a1c; border-color: #e2c293; }
+.order-st.st-making { background: #dfe9f1; color: #27557d; border-color: #b4c9db; }
+.order-st.st-done { background: #e2efe2; color: #2f6b39; border-color: #b9d6b9; }
+.order-st.st-cancel { background: #ececec; color: #6b6b6b; border-color: #d4d4d4; }
+.order-items { list-style: none; padding: 8px 0 0; margin: 0; }
+.order-items li { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink-soft); padding: 2px 0; }
+.order-items li i { font-style: normal; color: var(--ink); }
+.order-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+.order-bottom b { color: var(--indigo-deep); font-size: 15px; }
+.order-actions { display: flex; gap: 8px; }
+.order-actions .btn.armed { background: #f7e0dc; border-color: #d9a79c; color: #8a2f23; }
+.orders-empty { text-align: center; padding: 56px 0; color: var(--ink-soft); font-size: 13.5px; }
+.orders-empty .btn { margin-top: 12px; }
+
+@media (max-width: 1024px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shop-search { width: 100%; } }
+@media (max-width: 420px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .shop-head h2 { font-size: 26px; } .shop-actions .btn { font-size: 11.5px; padding: 6px 4px; } }/* ---------- 角色工作台条 ---------- */
+.wb-bar { margin: 18px 0 22px; }
+.wb-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.wb-head b { font-size: 13px; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+.wb-head span { font-size: 12px; color: var(--ink-soft); opacity: .85; }
+.wb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wb-card {
+  text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; min-height: 64px;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.wb-card:hover { border-color: rgba(58, 110, 158, .45); box-shadow: 0 8px 20px rgba(20, 33, 46, .08); transform: translateY(-1px); }
+.wb-card b { font-size: 14.5px; color: var(--ink); }
+.wb-card span { font-size: 12px; color: var(--ink-soft); }
+.wb-card.wb-primary { background: linear-gradient(180deg, rgba(58, 110, 158, .10), rgba(58, 110, 158, .03)); border-color: rgba(58, 110, 158, .38); }
+.wb-card.wb-primary b { color: var(--indigo-deep); }
+
+/* 加购成功瞬时态 */
+.btn.is-added { background: #e2efe2 !important; border-color: #b9d6b9 !important; color: #2f6b39 !important; }
+
+/* 空态统一：标题 + 说明 + 主按钮 */
+.cart-empty b, .orders-empty b, .shop-empty b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+.cart-empty p, .orders-empty p, .shop-empty p { margin-bottom: 4px; }
+
+/* 键盘可达性 */
+.btn:focus-visible, .ghost-btn:focus-visible, .chip:focus-visible, .nav-btn:focus-visible,
+.wb-card:focus-visible, .mini-btn:focus-visible, .icon-btn:focus-visible, .shop-name:focus-visible {
+  outline: 2px solid var(--indigo); outline-offset: 2px;
+}
+
+/* ---------- 响应式：header 与触控 ---------- */
+@media (max-width: 1080px) {
+  .site-header { flex-wrap: wrap; gap: 10px; padding: 10px 16px; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .nav::-webkit-scrollbar { height: 0; }
+  .header-right { margin-left: auto; }
+}
+@media (max-width: 768px) {
+  .brand i { display: none; }
+  .brand b { font-size: 17px; }
+  .site-header { align-items: center; }
+  .nav-btn { white-space: nowrap; padding: 8px 12px; }
+  .btn, .ghost-btn, .chip, .nav-btn, .mini-btn, .wb-card { min-height: 42px; }
+  .btn, .ghost-btn, .chip, .nav-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .icon-btn { width: 42px; height: 42px; }
+  .wb-grid { grid-template-columns: 1fr; }
+  main { padding: 18px 14px 48px; }
+}
+@media (max-width: 430px) {
+  .brand .dot { width: 10px; height: 10px; }
+  .brand b { font-size: 16px; }
+  .header-right { gap: 6px; }
+  .header-right .ghost-btn { padding: 6px 9px; font-size: 12.5px; }
+}/* ---------- 角色差异化（.rh-*） ---------- */
+body.role-visitor { --rh-accent: #3A6E9E; }
+body.role-workshop { --rh-accent: #B4763A; }
+body.role-designer { --rh-accent: #3E7F6B; }
+
+.rh-cta-extra { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.rh-body { margin: 4px 0 26px; }
+.rh-block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+.rh-block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.rh-h3 { font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); font-weight: 600; margin-bottom: 8px; }
+.rh-block-head .rh-h3 { margin-bottom: 0; }
+.rh-more { border: 0; background: transparent; color: var(--rh-accent, var(--indigo-deep)); font-size: 12.5px; padding: 2px 0; }
+.rh-more:hover { text-decoration: underline; }
+.rh-empty-line { font-size: 13px; color: var(--ink-soft); }
+.rh-empty-box { text-align: center; padding: 18px 0 6px; }
+.rh-empty-box b { font-size: 15px; }
+.rh-empty-box p { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 10px; }
+
+/* 角色工作台主题色左边框 */
+body.role-visitor .wb-card { border-left: 4px solid #3A6E9E; }
+body.role-workshop .wb-card { border-left: 4px solid #B4763A; }
+body.role-designer .wb-card { border-left: 4px solid #3E7F6B; }
+
+/* 主题墙挂载 */
+.rh-theme-slot .theme-grid { margin: 4px 0 0; }
+.rh-details { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; background: rgba(20, 33, 46, .02); }
+.rh-details summary { cursor: pointer; font-size: 13px; color: var(--ink-soft); }
+.rh-details summary::marker { color: var(--rh-accent); }
+.rh-theme-mount .theme-grid { margin-top: 10px; }
+
+/* 小铺精选 / 灵感货架 */
+.rh-shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rh-shop-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.rh-shop-open { border: 0; padding: 0; background: #f6f2e8; display: block; }
+.rh-shop-thumb { width: 100%; height: auto; display: block; }
+.rh-shop-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 3px; }
+.rh-shop-body b { font-size: 13px; }
+.rh-shop-meta { font-size: 11px; color: var(--ink-soft); }
+.rh-shop-price { font-size: 14px; font-weight: 700; color: var(--rh-accent, var(--indigo-deep)); }
+.rh-shop-body .btn { margin-top: 4px; padding: 6px 8px; font-size: 12px; }
+
+/* 最近方案 / 设计作品 */
+.rh-work-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+.rh-work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rh-work-mini { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+.rh-work-mini b { font-size: 12.5px; font-weight: 600; }
+.rh-thumb { position: relative; display: block; border-radius: 8px; overflow: hidden; background: #f6f2e8; }
+.rh-thumb img { width: 100%; display: block; }
+.rh-thumb i { position: absolute; right: 6px; bottom: 6px; font-style: normal; font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 253, 248, .9); border: 1px solid var(--line); }
+
+/* 作坊看板 */
+.rh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rh-stat { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 10px; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.rh-stat b { font-size: 26px; line-height: 1.1; color: var(--rh-accent); font-weight: 700; }
+.rh-stat span { font-size: 12px; color: var(--ink-soft); }
+.rh-stat:hover { border-color: var(--rh-accent); }
+.rh-order-list { display: flex; flex-direction: column; gap: 8px; }
+.rh-order { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: #fff; flex-wrap: wrap; }
+.rh-order b { font-family: "Consolas", monospace; font-size: 12.5px; margin-right: 8px; }
+.rh-order span { font-size: 12px; color: var(--ink-soft); }
+.rh-order-right { display: flex; align-items: center; gap: 10px; }
+.rh-order-right i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--ink); }
+.rh-calib { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rh-calib-line { font-size: 15px; color: var(--ink); }
+.rh-calib-line b { color: var(--rh-accent); font-size: 20px; }
+.rh-calib-note { font-size: 11.5px; color: var(--ink-soft); margin-top: 4px; }
+.rh-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rh-quick-btn { text-align: left; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.rh-quick-btn b { font-size: 14px; }
+.rh-quick-btn span { font-size: 11.5px; color: var(--ink-soft); }
+.rh-quick-btn:hover { border-color: var(--rh-accent); }
+
+/* 设计师：六主题速览 */
+.rh-theme-mini { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.rh-mini-theme { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.rh-mini-theme i { width: 14px; height: 14px; border-radius: 50%; display: block; border: 1px solid rgba(20,33,46,.12); }
+.rh-mini-theme b { font-size: 12.5px; }
+.rh-mini-theme span { font-size: 10.5px; color: var(--ink-soft); line-height: 1.4; }
+.rh-mini-theme:hover { border-color: var(--rh-accent); }
+
+/* 工坊高级参数折叠 */
+.adv-params { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; background: rgba(20, 33, 46, .02); }
+.adv-params summary { cursor: pointer; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .04em; }
+.adv-params[open] summary { margin-bottom: 8px; }
+.adv-params .group:first-of-type { margin-top: 0; }
+
+/* 工艺卡角标 */
+.rh-card-tag { font-size: 11.5px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: #fff; margin-right: auto; }
+body.role-workshop .rh-card-tag { color: #8a5a1c; border-color: #e2c293; background: #f7e7d2; }
+body.role-designer .rh-card-tag { color: #2f6b5a; border-color: #bcd6cb; background: #e3efe9; }
+
+@media (max-width: 1024px) {
+  .rh-theme-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rh-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .rh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rh-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rh-quick { grid-template-columns: 1fr; }
+  .rh-work-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .rh-block { padding: 12px; }
+  .rh-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rh-theme-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
-<body>
+<body class="is-locked">
+
+<!-- 登录层 -->
+<section id="loginScreen" class="auth-screen" aria-label="登录">
+  <div class="auth-brand">
+    <span class="auth-dot"></span>
+    <h1 class="auth-logo">蓝小染</h1>
+    <p class="auth-sub">白族扎染可施工设计工作台</p>
+    <p class="auth-formula">纹样 = f(扎法, 参数)</p>
+    <button id="authDemo" class="btn auth-demo">演示模式</button>
+  </div>
+  <div class="auth-card">
+    <h2 class="auth-title">选一个身份进入</h2>
+    <div class="auth-roles" id="authRoles">
+      <button class="auth-role" data-role="visitor"><b>游客</b><span>3 步做一块方巾，逛逛扎染小铺</span></button>
+      <button class="auth-role" data-role="workshop"><b>作坊</b><span>定制单报价、接单制作与工艺参数</span></button>
+      <button class="auth-role" data-role="designer"><b>设计师</b><span>18 格系列、载体预览与商品文案</span></button>
+    </div>
+    <div class="auth-field"><label for="authUser">账号</label><input id="authUser" type="text" autocomplete="off" spellcheck="false"></div>
+    <div class="auth-field"><label for="authPass">密码</label>
+      <div class="auth-pass"><input id="authPass" type="password" autocomplete="off"><button id="authEye" class="auth-eye" type="button">显示</button></div>
+    </div>
+    <button id="authRandom" class="auth-link" type="button">换一组随机账号</button>
+    <p id="authErr" class="auth-err" role="alert"></p>
+    <button id="authEnter" class="btn primary auth-enter">进入蓝小染</button>
+    <p class="auth-note">账号和密码只在本页内存中使用，不保存、不上传；任意字符都能登录所选角色。</p>
+  </div>
+</section>
 
 <header class="site-header no-print">
   <div class="brand">
@@ -643,35 +1062,38 @@ body.demo-on { padding-bottom: 132px; }
   </div>
   <nav class="nav">
     <button class="nav-btn is-active" data-view="home">首页</button>
+    <button class="nav-btn" data-view="order">定制单</button>
+    <button class="nav-btn" data-view="series">系列生成</button>
     <button class="nav-btn" data-view="studio">设计工坊</button>
+    <button class="nav-btn" data-view="shop">选购</button>
     <button class="nav-btn" data-view="card">工艺卡</button>
     <button class="nav-btn" data-view="library">作品库</button>
+    <button class="nav-btn" data-view="orders">我的订单</button>
     <button class="nav-btn" data-view="about">关于</button>
   </nav>
   <div class="header-right">
-    <div class="identity" role="group" aria-label="身份">
-      <button class="identity-btn is-active" data-identity="visitor">游客</button>
-      <button class="identity-btn" data-identity="workshop">作坊</button>
-      <button class="identity-btn" data-identity="designer">设计师</button>
-    </div>
+    <button class="ghost-btn cart-entry" id="btnCart">购物袋<i id="cartBadge" class="cart-badge">0</i></button>
+    <span id="roleBadge" class="role-badge">游客</span>
     <button class="ghost-btn" id="btnDemo">演示模式</button>
     <button class="ghost-btn" id="btnCalib">校准</button>
+    <button class="ghost-btn" id="btnLogout">退出</button>
   </div>
 </header>
 
 <main>
   <!-- 首页 -->
   <section id="view-home" class="view is-active">
+    <div id="roleWelcome" class="role-welcome"></div>
     <div class="hero">
-      <h1>把一块白布，扎成只属于你的苍山洱海</h1>
-      <p>每个纹样都由扎法配方算出来，能反推回怎么扎</p>
+      <h1 id="heroTitle">把一块白布，扎成只属于你的苍山洱海</h1>
+      <p id="heroSub">每个纹样都由扎法配方算出来，能反推回怎么扎</p>
       <div class="cta-row">
-        <button id="ctaTourist" class="btn primary">3 步做我的方巾</button>
-        <button id="ctaWorkshop" class="btn">我是作坊</button>
-        <button id="ctaDesigner" class="btn">我是设计师</button>
-        <button id="btnStudioFromHome" class="btn">直接进设计工坊</button>
+        <button id="ctaMain" class="btn primary">3 步做我的方巾</button>
+        <span id="ctaExtra" class="rh-cta-extra"></span>
       </div>
     </div>
+    <div id="roleBench" class="wb-bar" aria-label="角色工作台"></div>
+    <div id="homeRoleBody" class="rh-body"></div>
     <div class="theme-grid" id="themeCards"></div>
     <div class="stats" id="stats"></div>
     <p class="home-foot">纹样 = f(扎法, 参数)。参数即施工指令：捆距、点距、针距、夹面都直接对应手上的动作，照着调就能照着扎。</p>
@@ -681,7 +1103,7 @@ body.demo-on { padding-bottom: 132px; }
   <section id="view-studio" class="view">
     <div class="studio-head">
       <h2>设计工坊</h2>
-      <p>左侧画布实时预览（1024×1024），右侧参数即工序；拖动滑块 100ms 内重绘，同 seed 必复现。</p>
+      <p id="studioLead">左侧画布实时预览（1024×1024），右侧参数即工序；拖动滑块 100ms 内重绘，同 seed 必复现。</p>
     </div>
     <div class="studio-grid">
       <div class="canvas-panel">
@@ -715,10 +1137,10 @@ body.demo-on { padding-bottom: 132px; }
             <h3>扎结间距（驱动工时与线耗）</h3>
             <div id="gapBox"></div>
           </div>
-          <div class="block">
-            <h3>纹样元素参数</h3>
+          <details id="advParams" class="adv-params">
+            <summary>高级参数（纹样元素微调）</summary>
             <div id="paramGroups"></div>
-          </div>
+          </details>
           <div class="block labor">
             <h3>预计工时（01 §9.1 公式）</h3>
             <div id="laborOut"></div>
@@ -728,6 +1150,8 @@ body.demo-on { padding-bottom: 132px; }
             <button id="btnKeep" class="btn">收下方案</button>
             <button id="btnToCard" class="btn primary">生成工艺卡</button>
             <button id="btnExport" class="btn">导出效果图 PNG</button>
+            <button id="btnQuote" class="btn primary is-hidden">带这单去报价 →</button>
+            <button id="btnSeries" class="btn primary is-hidden">以此参数生成 18 格 →</button>
           </div>
         </div>
         <div id="panel-infer" class="is-hidden">
@@ -744,6 +1168,7 @@ body.demo-on { padding-bottom: 132px; }
         <button class="seg-btn is-active" data-version="tourist">游客版</button>
         <button class="seg-btn" data-version="workshop">车间版</button>
       </div>
+      <span id="cardRoleTag" class="rh-card-tag"></span>
       <div class="toolbar-actions">
         <button id="btnCardPng" class="btn">导出工艺卡 PNG</button>
         <button id="btnCardPrint" class="btn">打印 / 存 PDF</button>
@@ -756,21 +1181,50 @@ body.demo-on { padding-bottom: 132px; }
   <!-- 作品库 -->
   <section id="view-library" class="view">
     <div class="lib-head">
-      <h2>作品库</h2>
+      <h2 id="libTitle">作品库</h2>
       <span id="libCount" class="muted"></span>
     </div>
     <div class="chips" id="libFilters"></div>
     <div id="libGrid" class="lib-grid"></div>
     <div id="libEmpty" class="empty">
-      <p class="empty-title">还没有作品</p>
-      <p>去设计工坊调一块布，点「收下方案」或「保存到作品库」，它会带着配方一起存进这里（存在本机浏览器）。</p>
-      <button class="btn primary" data-goto-studio>去设计工坊</button>
+      <p class="empty-title" id="libEmptyTitle">还没有作品</p>
+      <p id="libEmptyDesc">去设计工坊调一块布，点「收下方案」或「保存到作品库」，它会带着配方一起存进这里（存在本机浏览器）。</p>
+      <div class="empty-actions">
+        <button class="btn primary" id="libEmptyGo" data-goto-studio>去设计工坊</button>
+        <button class="btn is-hidden" id="libEmptyAll">查看全部</button>
+      </div>
     </div>
   </section>
 
   <!-- 分享页（#share=...） -->
   <section id="view-share" class="view">
     <div id="shareBody"></div>
+  </section>
+
+  <!-- 选购 -->
+  <section id="view-shop" class="view">
+    <div class="shop-head">
+      <div>
+        <h2>扎染小铺</h2>
+        <p id="shopIntro"></p>
+      </div>
+      <button class="btn primary" id="btnCartTop">购物袋 <span id="cartCountTop">0</span></button>
+    </div>
+    <div class="shop-filters" id="shopFilters"></div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div id="shopEmpty" class="shop-empty is-hidden">
+      <p>没有找到相关工艺品，换个筛选试试</p>
+      <button class="btn" id="shopReset">重置筛选</button>
+    </div>
+  </section>
+
+  <!-- 订单 -->
+  <section id="view-orders" class="view">
+    <div class="orders-wrap">
+      <h2 id="ordersTitle">我的订单</h2>
+      <div class="orders-tabs" id="ordersTabs"></div>
+      <div id="ordersBody"></div>
+    </div>
   </section>
 
   <!-- 关于 -->
@@ -803,6 +1257,32 @@ body.demo-on { padding-bottom: 132px; }
   </section>
 </main>
 
+<!-- 商品详情 -->
+<div id="shopDetailMask" class="cart-mask is-hidden"></div>
+<aside id="shopDetail" class="shop-detail is-hidden" role="dialog" aria-modal="true" aria-label="商品详情">
+  <button id="shopDetailClose" class="icon-btn shop-detail-close" aria-label="关闭">×</button>
+  <div id="shopDetailBody"></div>
+</aside>
+
+<!-- 购物袋 -->
+<div id="cartMask" class="cart-mask is-hidden"></div>
+<aside id="cartDrawer" class="cart-drawer is-hidden" role="dialog" aria-modal="true" aria-label="购物袋">
+  <header class="cart-head"><b>购物袋</b><button id="cartClose" class="icon-btn" aria-label="关闭">×</button></header>
+  <div id="cartBody" class="cart-body"></div>
+  <div id="cartSummary" class="cart-summary"></div>
+</aside>
+
+<!-- 结算确认 -->
+<div id="checkoutMask" class="modal-mask"></div>
+<div id="checkoutModal" class="checkout-modal" role="dialog" aria-modal="true" aria-label="确认下单">
+  <h3>确认下单</h3>
+  <div id="checkoutBody"></div>
+  <div class="checkout-actions">
+    <button id="checkoutCancel" class="btn">再想想</button>
+    <button id="checkoutConfirm" class="btn primary">确认下单</button>
+  </div>
+</div>
+
 <!-- 3 步向导 -->
 <div id="wizardMask" class="modal-mask no-print"></div>
 <aside id="wizard" class="wizard no-print" role="dialog" aria-modal="true" aria-label="3 步做我的方巾">
@@ -832,7 +1312,7 @@ body.demo-on { padding-bottom: 132px; }
 
 <!-- 校准抽屉 -->
 <div id="drawerMask" class="drawer-mask no-print"></div>
-<aside id="drawer" class="drawer no-print" aria-label="校准">
+<aside id="drawer" class="drawer no-print" role="dialog" aria-modal="true" aria-label="工艺系数校准">
   <header class="drawer-head">
     <h2>校准</h2>
     <button id="btnDrawerClose" class="icon-btn" aria-label="关闭">×</button>
@@ -852,6 +1332,7 @@ body.demo-on { padding-bottom: 132px; }
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
 <script>
+/* ---- data.js ---- */
 /* 蓝小染 · data.js
  * 数值口径来源：
  *  - 色阶 hex、扎法难度/工时系数、工时公式、扎结基准间距  → 01 第 1–9 节
@@ -865,7 +1346,7 @@ var LX_DATA = {
     full: '蓝小染 · 白族扎染可施工设计工作台',
     slogan: '把一块白布，扎成只属于你的苍山洱海',
     sub: '每个纹样都由扎法配方算出来，能反推回怎么扎',
-    stats: ['6 种扎法', '18 个纹样元素', '4 档靛蓝', '可反推扎法'],
+    stats: ['3 种角色', '6 种扎法', '14 款扎染小品', '0 外链离线可用'],
     foot: '纹样 = f(扎法, 参数)。参数即施工指令：捆距、点距、针距、夹面都直接对应手上的动作。'
   },
   white: '#EFF3F6',
@@ -1331,6 +1812,7 @@ LX_DATA.sources = [
 ];
 
 LX_DATA.changelog = [
+  { v: 'v1.4', date: '2026-12-21', text: '新增登录与三角色工作台、扎染工艺品小铺、购物袋与订单流转、作坊订单管理。' },
   { v: 'v1.0', date: '2026-12-19', text: '立项 + 工艺知识库 + 主题纹样库 + 演示脚本；Step A 渲染引擎（6 图元 / 6 质感符）与特征问答反推器；Step B 工艺卡（游客版/车间版）、作品库、分享页与分享海报、校准抽屉。' },
   { v: 'v1.1', date: '2026-12-19', text: '系列 18 格改为单元素独立渲染；定制单/系列页身份自动切换；工艺卡打印单页修正。' },
     { v: 'v1.2', date: '2026-12-19', text: '工艺参数回填：浸染 3 min / 氧化 5 min、染前脱浆一步、后处理与术语别名；校准抽屉补工艺参考。' },
@@ -1349,13 +1831,56 @@ LX_DATA.about = {
     { t: '特征问答反推', d: '5 个肉眼特征 → 19 条映射打分 → Top-3 扎法' },
     { t: '工艺卡', d: '游客版 / 车间版，A4 一页可打印，施工量与报价实时算' },
     { t: '作品库', d: '本地保存、按主题筛选、复制并微调' },
-    { t: '分享页与海报', d: '#share= 只读页 + 1080×1440 海报' }
+    { t: '分享页与海报', d: '#share= 只读页 + 1080×1440 海报' },
+    { t: '登录与三角色', d: '游客 / 作坊 / 设计师三种身份，导航与权限随身份切换' },
+    { t: '扎染小铺', d: '14 款成品，按载体与主题筛选，价格随工艺系数实时算' },
+    { t: '购物袋与订单', d: '满减包邮、结算下单、订单状态流转与作坊订单管理' }
   ]
 };
 
 if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA; }
+
+/* ================= 小铺商品（14 件）=================
+ * 售价不写死：由 LX.cost 实时算（材料 + 扎花工时 + 浸染能耗，再计损耗）
+ */
+LX_DATA.shop = {
+  intro: '把工坊里做好的扎染带回家：每一件都附一张工艺卡，写明扎法、遍数与保养方式。',
+  fulfillment: { freeShipAt: 199, shipFee: 10, promo: { threshold: 300, off: 30 } },
+  items: [
+    { id: 'SP01', name: '苍山雪·折线方巾', carrierKey: 'scarf', themeKey: 'cangshan', dipN: 3, method: 'fold', seed: 3101, tag: '经典', stock: 18, leadDays: 4,
+      story: '十九峰的折线收进一块方巾，蓝底留白，扎结间距按 10mm 走，展开就是一条条雪线。' },
+    { id: 'SP02', name: '洱海月·月牙方巾', carrierKey: 'scarf', themeKey: 'erhai', dipN: 2, method: 'roll', seed: 3102, tag: '热卖', stock: 22, leadDays: 3,
+      story: '月牙落在水波上，两遍靛青留出浅蓝的呼吸感，围在颈间刚好一圈月色。' },
+    { id: 'SP03', name: '蝴蝶泉·蝶翅方巾', carrierKey: 'scarf', themeKey: 'butterfly', dipN: 3, method: 'stitch', seed: 3103, tag: '经典', stock: 12, leadDays: 5,
+      story: '针脚沿翅脉走一圈，抽紧后蝶翅自然翻开，泉眼用包豆点出一点亮白。' },
+    { id: 'SP04', name: '白族照壁·框线帆布包', carrierKey: 'tote', themeKey: 'zhaobi', dipN: 2, method: 'clip', seed: 3104, tag: '新品', stock: 14, leadDays: 5,
+      story: '照壁的框线与题字位置被折成几何，夹板压出的硬边让帆布包立得住。' },
+    { id: 'SP05', name: '上关花·花芒帆布包', carrierKey: 'tote', themeKey: 'shangguan', dipN: 3, method: 'dot', seed: 3105, tag: '热卖', stock: 9, leadDays: 6,
+      story: '花瓣沿放射线张开，花心用包豆留白，背在肩上像把上关的花带出门。' },
+    { id: 'SP06', name: '风花雪月·四分格帆布包', carrierKey: 'tote', themeKey: 'fenghua', dipN: 4, method: 'fold', seed: 3106, tag: '经典', stock: 8, leadDays: 6,
+      story: '四格分别收进风、花、雪、月，四遍靛青压住底色，格与格之间留白分明。' },
+    { id: 'SP07', name: '苍山雪·雪线围巾', carrierKey: 'shawl', themeKey: 'cangshan', dipN: 3, method: 'fold', seed: 3107, tag: '热卖', stock: 16, leadDays: 4,
+      story: '180×35 的长条上，雪线顺着围巾走向铺开，折叠扎让两端自然收尖。' },
+    { id: 'SP08', name: '洱海月·水波围巾', carrierKey: 'shawl', themeKey: 'erhai', dipN: 2, method: 'roll', seed: 3108, tag: '经典', stock: 20, leadDays: 4,
+      story: '卷扎的圈距控制水波疏密，两遍浸染把月光留成浅蓝的一层。' },
+    { id: 'SP09', name: '蝴蝶泉·泉眼抱枕', carrierKey: 'cushion', themeKey: 'butterfly', dipN: 3, method: 'dot', seed: 3109, tag: '新品', stock: 10, leadDays: 5,
+      story: '抱枕中心是一圈圈泉眼，包豆点出的白点由密到疏，靠上去像坐在泉边。' },
+    { id: 'SP10', name: '上关花·花心抱枕', carrierKey: 'cushion', themeKey: 'shangguan', dipN: 2, method: 'stitch', seed: 3110, tag: '经典', stock: 11, leadDays: 5,
+      story: '缝绞抽出的花瓣围住花心，两遍靛青让边缘留出一圈浅浅的晕。' },
+    { id: 'SP11', name: '白族照壁·斜纹桌旗', carrierKey: 'runner', themeKey: 'zhaobi', dipN: 3, method: 'clip', seed: 3111, tag: '小尺寸', stock: 15, leadDays: 3,
+      story: '斜向夹条在长桌上拉出节奏，三遍靛青压深，木色桌面衬得留白更亮。' },
+    { id: 'SP12', name: '风花雪月·扇形桌旗', carrierKey: 'runner', themeKey: 'fenghua', dipN: 4, method: 'free', seed: 3112, tag: '小尺寸', stock: 13, leadDays: 3,
+      story: '自由扎的撮皱让扇形边缘不规整，四遍靛青把层次压出来，铺开就是一桌风月。' },
+    { id: 'SP13', name: '苍山雪·雪线T恤', carrierKey: 'tee', themeKey: 'cangshan', dipN: 2, method: 'fold', seed: 3113, tag: '新品', stock: 24, leadDays: 5,
+      story: '前胸一条雪线斜过，折叠扎的留白干净利落，日常穿也不挑搭配。' },
+    { id: 'SP14', name: '洱海月·波纹T恤', carrierKey: 'tee', themeKey: 'erhai', dipN: 3, method: 'free', seed: 3114, tag: '热卖', stock: 19, leadDays: 5,
+      story: '撮皱抓出的波纹一层压一层，三遍靛青由深到浅，像把洱海穿在身上。' }
+  ]
+};
+
 </script>
 <script>
+/* ---- render.js ---- */
 /* 蓝小染 · render.js —— 纹样渲染引擎 / 工艺点位图 / 反推评分（纯函数）
  * 6 个基础图元：zigzag / dotField / ringArc / outline / clipBand / tuft (+stripe)
  * 6 种质感符：折叠=软折痕带、卷=斜向羽化、包豆=纯白圆心+环形晕、缝绞=骨线+双侧渐晕、夹=硬边+2px 毛刺、自由=不规则放射
@@ -2545,6 +3070,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
+/* ---- app.js ---- */
 /* 蓝小染 · app.js —— 首页 / 设计工坊 / 反推器 / 工艺卡 / 作品库 / 分享 / 校准
  * 依赖：data.js（LX_DATA）、render.js（LX）。普通 script，无外链。
  */
@@ -2559,7 +3085,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   var state = {
     view: 'home', themeKey: 'cangshan', carrierKey: 'scarf', dipN: 3, seed: 20261219,
     gap: null, params: {}, canvas: 'render', panel: 'params', identity: 'visitor', answers: {},
-    symmetry: 2,
+    symmetry: 2, loggedIn: false, libRole: 'all',
     works: [], calib: null, cardVersion: 'tourist', libFilter: 'all', cardNo: null,
     share: null, confirmed: {}
   };
@@ -2663,6 +3189,21 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
+    if (!state.loggedIn) {
+      if (h === 'demo') { startDemo(true); return; }
+      openLogin();
+      return;
+    }
+    var hashView = h.indexOf('studio') === 0 ? 'studio'
+      : h === 'order' ? 'order' : h === 'series' ? 'series' : h === 'shop' ? 'shop' : h === 'orders' ? 'orders'
+        : (h === 'card' || h === 'card-workshop' || h === 'print') ? 'card'
+          : (h === 'library' || h === 'demo-library') ? 'library' : h === 'about' ? 'about' : null;
+    if (hashView && !AUTH.demo && !allowView(hashView)) {
+      toast('该功能属于' + (hashView === 'order' ? '作坊' : hashView === 'series' ? '设计师' : '对应') + '角色，退出后可切换身份');
+      if (location.hash) location.hash = '';
+      go(ROLE_HOME[state.identity] || 'home', true);
+      return;
+    }
     if (h.indexOf('share=') === 0) {
       var payload = decodeShare(h.slice(6));
       if (payload) { state.share = payload; setView('share'); buildShare(payload); return; }
@@ -2700,43 +3241,24 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       return;
     }
     if (h === 'library') { setView('library'); buildLibrary(); return; }
+    if (h === 'shop') { setView('shop'); if (window.LX_SHOP) window.LX_SHOP.build(); return; }
+    if (h === 'orders') { setView('orders'); if (window.LX_SHOP) window.LX_SHOP.buildOrders(); return; }
     if (h === 'about') { setView('about'); buildAbout(); return; }
     if (h === 'calib') { setView('home'); openDrawer(); return; }
-    setView('home');
+    var rh = ROLE_HOME[state.identity] || 'home';
+    if (rh === 'order') { setView('order'); if (window.LX_STEPC) window.LX_STEPC.buildOrder(); return; }
+    if (rh === 'series') { setView('series'); if (window.LX_STEPC) window.LX_STEPC.buildSeries(); return; }
+    setView('home'); buildHome();
   }
 
   /* ---------- 首页 ---------- */
   function starText(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
   function buildHome() {
-    var wrap = $('#themeCards');
-    wrap.innerHTML = DATA.themes.map(function (t) {
-      return '<button class="theme-card" data-theme="' + t.key + '">' +
-        '<canvas class="thumb" width="360" height="360" data-thumb="' + t.key + '"></canvas>' +
-        '<div class="theme-card-body">' +
-        '<div class="theme-card-title">' + t.name + '<span class="stars" title="难度">' + starText(t.star) + '</span></div>' +
-        '<p class="theme-card-poetic">' + esc(t.poetic) + '</p>' +
-        '<div class="theme-card-meta">' + esc(t.methodsText) + '</div></div></button>';
-    }).join('');
-    /* 首屏只先画前 3 张，其余交给空闲帧/延时，避免一次全尺寸绘制阻塞首屏 */
-    var thumbs = $$('.thumb', wrap);
-    function paintThumb(cv) {
-      var t = themeOf(cv.getAttribute('data-thumb'));
-      var rc = { themeKey: t.key, carrierKey: 'scarf', dipN: t.key === 'cangshan' || t.key === 'erhai' ? 4 : 3, seed: 20261219 + t.key.length, gap: t.gapBaseline, params: defaultsFor(t) };
-      try { LX.render(cv, t, ctxFor(rc), { thumb: true, watermark: false }); } catch (e) {}
-    }
-    thumbs.slice(0, 3).forEach(paintThumb);
-    var rest = thumbs.slice(3);
-    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 60); };
-    rest.forEach(function (cv, i) { idle(function () { paintThumb(cv); }, { timeout: 800 }); });
-    $$('.theme-card', wrap).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.themeKey = btn.getAttribute('data-theme');
-        var t = themeOf(state.themeKey);
-        ensureParams(t); state.gap = t.gapBaseline; state.cardNo = null;
-        setView('studio'); buildStudio();
-      });
-    });
-    $('#stats').innerHTML = DATA.meta.stats.map(function (s) { return '<span class="stat">' + s + '</span>'; }).join('');
+    renderHero();
+    buildHomeRoleBody();
+    $('#stats').innerHTML = DATA.meta.stats.map(function (x) { return '<span class="stat">' + x + '</span>'; }).join('');
+    buildBench();
+    if (state.loggedIn) renderChrome();
   }
 
   /* ---------- 设计工坊 ---------- */
@@ -2787,6 +3309,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
 
   function buildStudio() {
+    applyStudioRole();
     var t = themeOf(state.themeKey);
     ensureParams(t);
     $('#themeChips').innerHTML = DATA.themes.map(function (x) {
@@ -2907,6 +3430,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
 
   function buildCard() {
+    applyCardRole();
     var t = themeOf(state.themeKey), c = carrierOf(state.carrierKey), d = dipOf(state.dipN);
     var st = ctxFor(recipeNow());
     var cost = LX.cost(t, st);
@@ -3085,7 +3609,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
   function saveWork(silent) {
     var rc = recipeNow();
-    var item = { id: ensureCardNo(), name: recipeName(rc), recipe: rc, thumb: renderThumb(rc, 360), createdAt: new Date().toISOString() };
+    var item = { id: ensureCardNo(), name: recipeName(rc), recipe: rc, role: state.identity, thumb: renderThumb(rc, 360), createdAt: new Date().toISOString() };
     state.works.unshift(item);
     saveWorks();
     if (!silent) toast('已保存到作品库（共 ' + state.works.length + ' 件）');
@@ -3094,11 +3618,18 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
 
   function buildLibrary() {
-    var filters = [{ k: 'all', n: '全部' }].concat(DATA.themes.map(function (t) { return { k: t.key, n: t.name }; }));
-    $('#libFilters').innerHTML = filters.map(function (f) {
+    var roleFilters = [{ k: 'all', n: '全部' }, { k: 'visitor', n: '游客' }, { k: 'workshop', n: '作坊' }, { k: 'designer', n: '设计师' }];
+    var themeFilters = [{ k: 'all', n: '全部' }].concat(DATA.themes.map(function (t) { return { k: t.key, n: t.name }; }));
+    $('#libFilters').innerHTML = roleFilters.map(function (f) {
+      return '<button class="chip' + (state.libRole === f.k ? ' is-active' : '') + '" data-librole="' + f.k + '">' + f.n + '</button>';
+    }).join('') + '<span class="filter-sep"></span>' + themeFilters.map(function (f) {
       return '<button class="chip' + (state.libFilter === f.k ? ' is-active' : '') + '" data-libfilter="' + f.k + '">' + f.n + '</button>';
     }).join('');
-    var list = state.works.filter(function (w) { return state.libFilter === 'all' || (w.recipe && w.recipe.themeKey === state.libFilter) || w.recipe.theme === state.libFilter; });
+    var list = state.works.filter(function (w) {
+      var okRole = state.libRole === 'all' || (w.role || 'visitor') === state.libRole;
+      var okTheme = state.libFilter === 'all' || (w.recipe && w.recipe.themeKey === state.libFilter);
+      return okRole && okTheme;
+    });
     $('#libCount').textContent = '共 ' + state.works.length + ' 件' + (state.libFilter !== 'all' ? '（当前筛选 ' + list.length + '）' : '');
     $('#libGrid').innerHTML = list.map(function (w) {
       var t = themeOf(w.recipe.themeKey);
@@ -3113,8 +3644,29 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
         '<button class="mini-btn danger" data-act="del">删除</button>' +
         '</div></div></article>';
     }).join('');
-    $('#libEmpty').classList.toggle('is-hidden', state.works.length > 0);
-    $$('#libFilters .chip').forEach(function (b) {
+    var filteredEmpty = list.length === 0 && state.works.length > 0;
+    $('#libEmpty').classList.toggle('is-hidden', list.length > 0);
+    var et = $('#libEmptyTitle'), ed = $('#libEmptyDesc'), eg = $('#libEmptyGo'), ea = $('#libEmptyAll');
+    var libCopy = {
+      visitor: ['我的扎染方案', '还没有方案', '去设计工坊调一块布，点「收下方案」或「保存到作品库」，它会带着配方一起存进这里。'],
+      workshop: ['作坊作品', '还没有作坊作品', '去设计工坊调好工艺参数后点「保存到作品库」，这里按角色归档，方便复用一个成熟配方。'],
+      designer: ['设计作品集', '还没有设计作品', '先去「系列生成」挑出满意的格，或在设计工坊把参数调好后保存到这里。']
+    };
+    var lc = libCopy[state.identity] || libCopy.visitor;
+    var lt = $('#libTitle'); if (lt) lt.textContent = lc[0];
+    if (et) et.textContent = filteredEmpty ? '当前筛选下没有作品' : lc[1];
+    if (ed) ed.textContent = filteredEmpty
+      ? '这份筛选下还没有作品，点「查看全部」把角色与主题都恢复成全部。'
+      : lc[2];
+    if (eg) eg.classList.toggle('is-hidden', filteredEmpty);
+    if (ea) {
+      ea.classList.toggle('is-hidden', !filteredEmpty);
+      if (filteredEmpty) ea.onclick = function () { state.libRole = state.identity; state.libFilter = 'all'; buildLibrary(); };
+    }
+    $$('#libFilters [data-librole]').forEach(function (b) {
+      b.addEventListener('click', function () { state.libRole = b.getAttribute('data-librole'); buildLibrary(); });
+    });
+    $$('#libFilters [data-libfilter]').forEach(function (b) {
       b.addEventListener('click', function () { state.libFilter = b.getAttribute('data-libfilter'); buildLibrary(); });
     });
     $$('#libGrid [data-act]').forEach(function (btn) {
@@ -3228,11 +3780,15 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   }
 
   /* ---------- 校准抽屉 ---------- */
-  function openDrawer() {
+  function openDrawer(trigger) {
     $('#drawer').classList.add('open'); $('#drawerMask').classList.add('open');
     buildCalibForm();
+    overlayFocus($('#drawer'), trigger);
   }
-  function closeDrawer() { $('#drawer').classList.remove('open'); $('#drawerMask').classList.remove('open'); }
+  function closeDrawer() {
+    $('#drawer').classList.remove('open'); $('#drawerMask').classList.remove('open');
+    overlayBlur();
+  }
   function buildCalibForm() {
     $('#calibForm').innerHTML = DATA.calibFields.map(function (f) {
       var v = deepGet(state.calib, f.key);
@@ -3274,29 +3830,320 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     toast('演示模式：已生成示例方案并进入工艺卡（游客版）');
   }
 
+  /* ---------- 角色差异化（首页 / 工坊 / 工艺卡 / 作品库） ---------- */
+  var ROLE_ACCENT = { visitor: '#3A6E9E', workshop: '#B4763A', designer: '#3E7F6B' };
+  var ROLE_LABEL2 = { visitor: '游客', workshop: '作坊', designer: '设计师' };
+  var lastStudioRole = null;
+
+  function allOrders() {
+    var arr = [];
+    try { arr = JSON.parse(localStorage.getItem('lanxiaoran.orders.v1') || '[]'); } catch (e) { arr = []; }
+    return Array.isArray(arr) ? arr.filter(function (o) { return o && o.orderNo; }) : [];
+  }
+  function roleWorks(role) {
+    return state.works.filter(function (w) { return (w.role || 'visitor') === role; });
+  }
+  function workThumb(w) {
+    var t = themeOf(w.recipe.themeKey), d = dipOf(w.recipe.dipN);
+    return '<span class="rh-thumb"><img src="' + w.thumb + '" alt="' + esc(w.name) + '"><i>' + d.n + ' 遍</i></span>';
+  }
+  function itemCtx(it) {
+    var t = themeOf(it.themeKey);
+    return { themeKey: it.themeKey, carrierKey: it.carrierKey, dipN: it.dipN, seed: it.seed, gap: t.gapBaseline, symmetry: 2, params: defaultsFor(t) };
+  }
+  function itemThumb(it, size) {
+    return '<canvas class="rh-shop-thumb" width="' + (size || 200) + '" height="' + (size || 200) + '" data-rh-item="' + it.id + '"></canvas>';
+  }
+  function drawItemThumbs() {
+    $$('#homeRoleBody canvas[data-rh-item]').forEach(function (cv) {
+      var it = null; DATA.shop.items.forEach(function (x) { if (x.id === cv.getAttribute('data-rh-item')) it = x; });
+      if (!it) return;
+      try { LX.render(cv, themeOf(it.themeKey), ctxFor(itemCtx(it)), { thumb: true, watermark: false }); } catch (e) {}
+    });
+  }
+  function shopCard(it, cta) {
+    var t = themeOf(it.themeKey);
+    return '<article class="rh-shop-card"><button class="rh-shop-open" data-act="shop">' + itemThumb(it) +
+      '</button><div class="rh-shop-body"><b>' + esc(it.name) + '</b><span class="rh-shop-meta">' + esc(t.name) + ' · ' + esc(it.tag) + '</span>' +
+      '<span class="rh-shop-price">¥ ' + (window.LX_SHOP ? LX_SHOP.priceOf(it).toFixed(2) : '—') + '</span>' +
+      '<button class="btn mini" data-act="shop">' + cta + '</button></div></article>';
+  }
+  function orderBadge(st) {
+    var cls = st === '待接单' ? 'st-pending' : st === '制作中' ? 'st-making' : st === '已完成' ? 'st-done' : 'st-cancel';
+    return '<span class="order-st ' + cls + '">' + esc(st) + '</span>';
+  }
+
+  function heroCopy(role) {
+    if (role === 'workshop') return { h: '接单、报价、排工期，一页算清', p: '定制单报价展开到每一行，订单从待接单跟到完成制作' };
+    if (role === 'designer') return { h: '一天 18 格，挑出下一季的系列', p: '6 主题 × 3 元素，锁定满意的格，其余再随机' };
+    return { h: '把一块白布，扎成只属于你的苍山洱海', p: '每个纹样都由扎法配方算出来，能反推回怎么扎' };
+  }
+  function renderHero() {
+    var role = state.identity;
+    var c = heroCopy(role);
+    var t = $('#heroTitle'), p = $('#heroSub'), main = $('#ctaMain'), extra = $('#ctaExtra');
+    if (t) t.textContent = c.h;
+    if (p) p.textContent = c.p;
+    if (main) main.textContent = role === 'workshop' ? '开一张定制单' : role === 'designer' ? '生成今天的 18 格' : '3 步做我的方巾';
+    if (extra) {
+      var btns = role === 'workshop'
+        ? [['orders', '订单管理'], ['studio', '直接进设计工坊']]
+        : role === 'designer'
+          ? [['library', '打开作品集'], ['studio', '直接进设计工坊']]
+          : [['shop', '去选购'], ['studio', '直接进设计工坊']];
+      extra.innerHTML = btns.map(function (x) { return '<button class="btn" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    }
+  }
+
+  function visitorBlocks() {
+    var recents = roleWorks('visitor').slice(0, 2);
+    var picks = ['SP01', 'SP02', 'SP05', 'SP09'].map(function (id) {
+      return DATA.shop.items.filter(function (x) { return x.id === id; })[0];
+    }).filter(Boolean);
+    return '<section class="rh-block"><h3 class="rh-h3">① 挑一个主题开始</h3><div id="homeThemeSlot" class="rh-theme-slot"></div></section>' +
+      '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">② 小铺精选</h3><button class="rh-more" data-act="shop">全部商品 →</button></div>' +
+      '<div class="rh-shop-grid">' + picks.map(function (it) { return shopCard(it, '去看看'); }).join('') + '</div></section>' +
+      '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">③ 我最近的方案</h3><button class="rh-more" data-act="studio">去工坊 →</button></div>' +
+      (recents.length ? '<div class="rh-work-row">' + recents.map(function (w) {
+        return '<button class="rh-work-mini" data-work="' + esc(w.id) + '">' + workThumb(w) + '<b>' + esc(w.name) + '</b></button>';
+      }).join('') + '</div>'
+        : '<p class="rh-empty-line">还没有方案，点上面「3 步做我的方巾」开始。</p>') + '</section>';
+  }
+
+  function workshopBlocks() {
+    var os = allOrders();
+    var cnt = { '待接单': 0, '制作中': 0, '已完成': 0, '已取消': 0 };
+    os.forEach(function (o) { if (cnt[o.status] !== undefined) cnt[o.status]++; });
+    var stats = ['待接单', '制作中', '已完成', '已取消'].map(function (k) {
+      return '<button class="rh-stat" data-otab="' + k + '"><b>' + cnt[k] + '</b><span>' + k + '</span></button>';
+    }).join('');
+    var recent = os.slice(0, 3);
+    var batch = (DATA.labor.batch || []).map(function (b, i) {
+      var lo = i === 0 ? 1 : DATA.labor.batch[i - 1].max + 1;
+      return (b.max >= 1e9 ? lo + ' 件以上' : lo + '–' + b.max + ' 件') + ' ×' + b.k.toFixed(1);
+    }).join(' · ');
+    return '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">经营看板</h3><button class="rh-more" data-act="orders">订单管理 →</button></div>' +
+      '<div class="rh-stats">' + stats + '</div></section>' +
+      '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">最近订单</h3><button class="rh-more" data-act="orders">全部订单 →</button></div>' +
+      (recent.length ? '<div class="rh-order-list">' + recent.map(function (o) {
+        return '<div class="rh-order"><div><b>' + esc(o.orderNo) + '</b><span>' + (o.items || []).map(function (x) { return esc(x.name) + ' ×' + x.qty; }).join('、') + '</span></div>' +
+          '<div class="rh-order-right">' + orderBadge(o.status) + '<i>¥ ' + Number(o.total).toFixed(2) + '</i></div></div>';
+      }).join('') + '</div>'
+        : '<p class="rh-empty-line">还没有订单，游客下单后会出现在这里。</p>') + '</section>' +
+      '<section class="rh-block rh-calib"><div><h3 class="rh-h3">今日工价与系数</h3>' +
+      '<p class="rh-calib-line"><b>' + state.calib.laborRate + '</b> 元/时 · 损耗 <b>' + state.calib.lossRate + '%</b></p>' +
+      '<p class="rh-calib-note">批量档位：' + batch + '</p></div><button class="btn" data-act="calib">去校准</button></section>' +
+      '<section class="rh-block"><h3 class="rh-h3">车间快捷入口</h3><div class="rh-quick">' +
+      '<button class="rh-quick-btn" data-act="order"><b>填定制单</b><span>主题 / 数量 / 交期一页填完</span></button>' +
+      '<button class="rh-quick-btn" data-act="card-workshop"><b>生成车间版工艺卡</b><span>含施工量与逐行报价</span></button></div></section>' +
+      '<details class="rh-details"><summary>主题灵感库（点开看六组大理主题）</summary><div id="homeThemeDetails" class="rh-theme-mount"></div></details>';
+  }
+
+  function designerBlocks() {
+    var works = roleWorks('designer').slice(0, 4);
+    var shelf = DATA.shop.items.filter(function (it) { return it.tag === '热卖' || it.tag === '新品'; }).slice(0, 4);
+    var themes = DATA.themes.map(function (t) {
+      return '<button class="rh-mini-theme" data-theme-go="' + t.key + '"><i style="background:' + (t.mainColor || t.colors && t.colors[0] || ROLE_ACCENT.designer) + '"></i>' +
+        '<b>' + esc(t.name) + '</b><span>' + esc(t.methodsText || '') + '</span></button>';
+    }).join('');
+    return '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">我的设计作品</h3><button class="rh-more" data-act="library">全部作品 →</button></div>' +
+      (works.length ? '<div class="rh-work-grid">' + works.map(function (w) {
+        return '<button class="rh-work-mini" data-work="' + esc(w.id) + '">' + workThumb(w) + '<b>' + esc(w.name) + '</b></button>';
+      }).join('') + '</div>'
+        : '<div class="rh-empty-box"><b>还没有系列作品</b><p>去生成第一组 18 格，挑出满意的格再回来。</p><button class="btn primary" data-act="series">生成 18 格</button></div>') + '</section>' +
+      '<section class="rh-block"><div class="rh-block-head"><h3 class="rh-h3">灵感货架</h3><button class="rh-more" data-act="shop">逛小铺 →</button></div>' +
+      '<div class="rh-shop-grid">' + shelf.map(function (it) { return shopCard(it, '看看配色'); }).join('') + '</div></section>' +
+      '<section class="rh-block"><h3 class="rh-h3">六主题速览</h3><div class="rh-theme-mini">' + themes + '</div></section>';
+  }
+
+  var themeCardsNode = null;
+  function getThemeCards() {
+    if (!themeCardsNode) themeCardsNode = document.querySelector('#themeCards');
+    return themeCardsNode;
+  }
+  function fillThemeCards() {
+    var el = getThemeCards(); if (!el) return;
+    el.innerHTML = DATA.themes.map(function (t) {
+      return '<button class="theme-card" data-theme="' + t.key + '">' +
+        '<canvas class="thumb" width="360" height="360" data-thumb="' + t.key + '"></canvas>' +
+        '<div class="theme-card-body">' +
+        '<div class="theme-card-title">' + t.name + '<span class="stars" title="难度">' + starText(t.star) + '</span></div>' +
+        '<p class="theme-card-poetic">' + esc(t.poetic) + '</p>' +
+        '<div class="theme-card-meta">' + esc(t.methodsText) + '</div></div></button>';
+    }).join('');
+    $$('.theme-card', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.themeKey = b.getAttribute('data-theme'); state.cardNo = null;
+        var t = themeOf(state.themeKey); ensureParams(t); state.gap = t.gapBaseline;
+        setView('studio'); buildStudio(); renderMain();
+      });
+    });
+    $$('canvas[data-thumb]', el).forEach(function (cv) {
+      var t = themeOf(cv.getAttribute('data-thumb'));
+      try { LX.render(cv, t, ctxFor({ themeKey: t.key, carrierKey: state.carrierKey, dipN: state.dipN, seed: 7, gap: t.gapBaseline, symmetry: 2, params: defaultsFor(t) }), { thumb: true, watermark: false }); } catch (e) {}
+    });
+  }
+
+  function buildHomeRoleBody() {
+    var role = state.identity;
+    var host = $('#homeRoleBody'); if (!host) return;
+    document.body.classList.remove('role-visitor', 'role-workshop', 'role-designer');
+    document.body.classList.add('role-' + role);
+    host.innerHTML = role === 'workshop' ? workshopBlocks() : role === 'designer' ? designerBlocks() : visitorBlocks();
+    var cards = getThemeCards();
+    if (role === 'visitor') {
+      var slot = $('#homeThemeSlot'); if (slot && cards) slot.appendChild(cards);
+    } else if (role === 'workshop') {
+      var mount = $('#homeThemeDetails'); if (mount && cards) mount.appendChild(cards);
+    } else if (cards && cards.parentNode) {
+      cards.parentNode.removeChild(cards);
+    }
+    fillThemeCards();
+    drawItemThumbs();
+    host.querySelectorAll('[data-act]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-act');
+        if (act === 'calib') { openDrawer(b); return; }
+        if (act === 'card-workshop') { state.cardVersion = 'workshop'; state.cardTouched = true; go('card', true); return; }
+        if (act === 'order' || act === 'orders' || act === 'shop' || act === 'series' || act === 'library' || act === 'studio') go(act, true);
+      });
+    });
+    host.querySelectorAll('[data-otab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (window.LX_SHOP) LX_SHOP._state.tab = b.getAttribute('data-otab');
+        go('orders', true);
+      });
+    });
+    host.querySelectorAll('[data-work]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-work'); var w = null;
+        state.works.forEach(function (x) { if (x.id === id) w = x; });
+        if (!w) return;
+        applyRecipe(w.recipe); setView('studio'); buildStudio();
+      });
+    });
+    host.querySelectorAll('[data-theme-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.themeKey = b.getAttribute('data-theme-go'); state.cardNo = null;
+        var t = themeOf(state.themeKey); ensureParams(t); state.gap = t.gapBaseline;
+        setView('studio'); buildStudio(); renderMain();
+      });
+    });
+  }
+
+  function applyStudioRole() {
+    var role = state.identity;
+    var lead = { visitor: '拖两个旋钮就能出方案，其余参数已经替你设好；想微调再点「高级参数」。',
+      workshop: '右侧每个参数都是施工指令；调完可直接出车间版工艺卡，或带这一单去报价。',
+      designer: '先在这里定一枚主元素，再去「系列生成」批量出 18 格。' }[role];
+    var lp = $('#studioLead'); if (lp) lp.textContent = lead;
+    var adv = $('#advParams');
+    if (adv && lastStudioRole !== role) { adv.open = role !== 'visitor'; }
+    lastStudioRole = role;
+    var quote = $('#btnQuote'), series = $('#btnSeries'), toCard = $('#btnToCard');
+    if (quote) quote.classList.toggle('is-hidden', role !== 'workshop');
+    if (series) series.classList.toggle('is-hidden', role !== 'designer');
+    if (toCard) toCard.textContent = role === 'designer' ? '生成工艺卡（车间版）' : '生成工艺卡';
+  }
+
+  function applyCardRole() {
+    var role = state.identity;
+    if (role === 'visitor') state.cardVersion = 'tourist';
+    else if (!state.cardTouched) state.cardVersion = 'workshop';
+    var seg = $('#cardVersionSeg');
+    if (seg) seg.classList.toggle('is-hidden', role === 'visitor');
+    var tag = $('#cardRoleTag');
+    if (tag) tag.textContent = role === 'workshop' ? '作坊施工卡' : role === 'designer' ? '设计师稿件' : '游客体验方案';
+  }
+
+  /* ---------- 角色工作台 ---------- */
+  function benchItems() {
+    var role = state.identity;
+    if (role === 'workshop') return [
+      { t: '填一张定制单', d: '主题 / 数量 / 交期一次填完', act: 'order' },
+      { t: '处理待接单（' + pendingOrders() + '）', d: '接单、完成制作、看全部订单', act: 'orders' },
+      { t: '调工艺系数', d: '工时单价、损耗率、批量系数', act: 'calib' }
+    ];
+    if (role === 'designer') return [
+      { t: '生成 18 格系列', d: '一屏挑出今天的系列', act: 'series' },
+      { t: '逛小铺找灵感', d: '看成品配色与扎法组合', act: 'shop' },
+      { t: '打开作品库', d: '本机保存的方案与配方', act: 'library' }
+    ];
+    return [
+      { t: '3 步做方巾', d: '主题 → 载体 → 两个旋钮', act: 'wizard' },
+      { t: '逛扎染小铺', d: '14 款成品，附工艺卡说明', act: 'shop' },
+      { t: '看我的订单', d: '下单后在这里看状态', act: 'orders' }
+    ];
+  }
+  function buildBench() {
+    var host = $('#roleBench'); if (!host) return;
+    host.innerHTML = '<div class="wb-head"><b>角色工作台</b><span>' + (ROLE_LABEL[state.identity] || '游客') + ' · 常用的三件事</span></div>' +
+      '<div class="wb-grid">' + benchItems().map(function (x, i) {
+        return '<button class="wb-card' + (i === 0 ? ' wb-primary' : '') + '" data-wb="' + x.act + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></button>';
+      }).join('') + '</div>';
+    $$('#roleBench [data-wb]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-wb');
+        if (act === 'wizard') { if (window.LX_STEPC) window.LX_STEPC.openWizard(); else go('studio', true); return; }
+        if (act === 'calib') { b.focus(); openDrawer(b); return; }
+        go(act, true);
+      });
+    });
+  }
+
+  /* ---------- 浮层焦点（打开进入、关闭还原） ---------- */
+  var overlayFrom = null;
+  function focusables(el) {
+    return $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', el).filter(function (n) {
+      return !n.disabled && n.getClientRects().length > 0;
+    });
+  }
+  function overlayFocus(el, trigger) {
+    overlayFrom = trigger || document.activeElement;
+    var f = focusables(el)[0];
+    if (f) { try { f.focus(); } catch (e) {} setTimeout(function () { try { f.focus(); } catch (e) {} }, 40); }
+  }
+  function overlayBlur() {
+    if (overlayFrom && overlayFrom.focus) { try { overlayFrom.focus(); } catch (e) {} }
+    overlayFrom = null;
+  }
+
   /* ---------- 事件 ---------- */
   function bind() {
     $$('.nav-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-view');
-        if (v === 'card') { state.cardVersion = state.cardVersion || 'tourist'; setView('card'); buildCard(); return; }
-        if (v === 'library') { setView('library'); buildLibrary(); return; }
-        if (v === 'about') { setView('about'); buildAbout(); return; }
-        if (v === 'studio') { setView('studio'); buildStudio(); return; }
-        setView('home');
+        if (v === 'home') { setView('home'); buildHome(); renderChrome(); return; }
+        go(v);
       });
     });
-    $$('.identity-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.identity = b.getAttribute('data-identity');
-        $$('.identity-btn').forEach(function (x) { x.classList.toggle('is-active', x === b); });
-        if (!window.LX_STEPC) { toast('身份：' + b.textContent); return; }
-        if (state.identity === 'workshop') { window.LX_STEPC.openOrder(); }
-        else if (state.identity === 'designer') { window.LX_STEPC.openSeries(); }
-        else { toast('游客视角：点首页「3 步做我的方巾」'); }
-      });
+    $$('#authRoles .auth-role').forEach(function (b) {
+      b.addEventListener('click', function () { selectRole(b.getAttribute('data-role')); fillCreds(); });
     });
-    $('#btnCalib').addEventListener('click', openDrawer);
+    var eye = $('#authEye');
+    if (eye) eye.addEventListener('click', function () {
+      var p = $('#authPass'); if (!p) return;
+      var show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      eye.textContent = show ? '隐藏' : '显示';
+    });
+    var rnd = $('#authRandom'); if (rnd) rnd.addEventListener('click', fillCreds);
+    var enter = $('#authEnter'); if (enter) enter.addEventListener('click', submitLogin);
+    var passEl = $('#authPass');
+    if (passEl) passEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitLogin(); });
+    var demoLogin = $('#authDemo'); if (demoLogin) demoLogin.addEventListener('click', function () { startDemo(true); });
+    var lo = $('#btnLogout'); if (lo) lo.addEventListener('click', logout);
+    var qb = $('#btnQuote');
+    if (qb) qb.addEventListener('click', function () {
+      if (window.LX_STEPC) window.LX_STEPC.openOrder(); else go('order', true);
+      toast('已把这块布的配方带到定制单');
+    });
+    var sb = $('#btnSeries');
+    if (sb) sb.addEventListener('click', function () { go('series', true); });
+    $('#btnCalib').addEventListener('click', function () { openDrawer(this); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeDrawer();
+    });
     $('#btnDrawerClose').addEventListener('click', closeDrawer);
     $('#drawerMask').addEventListener('click', closeDrawer);
     $('#btnCalibSave').addEventListener('click', function () { applyCalibFromForm(); toast('校准系数已保存（本机）'); });
@@ -3305,24 +4152,25 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       if (state.view === 'card') buildCard();
       toast('已恢复默认系数');
     });
-    $('#btnDemo').addEventListener('click', function () {
-      if (window.LX_STEPC) window.LX_STEPC.startDemo(); else runDemo();
-    });
-    $('#ctaTourist').addEventListener('click', function () {
+    $('#btnDemo').addEventListener('click', function () { startDemo(false); });
+    $('#ctaMain').addEventListener('click', function () {
+      if (!state.loggedIn) { openLogin(); return; }
+      if (state.identity === 'workshop') { go('order'); return; }
+      if (state.identity === 'designer') { go('series'); return; }
       if (window.LX_STEPC) window.LX_STEPC.openWizard();
       else { setView('studio'); buildStudio(); }
     });
-    $('#ctaWorkshop').addEventListener('click', function () {
-      state.identity = 'workshop';
-      $$('.identity-btn').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-identity') === 'workshop'); });
-      if (window.LX_STEPC) window.LX_STEPC.openOrder(); else { setView('studio'); buildStudio(); }
+    var extra = $('#ctaExtra');
+    if (extra) extra.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'shop') go('shop', true);
+      else if (act === 'studio') { setView('studio'); buildStudio(); }
+      else if (act === 'orders') go('orders', true);
+      else if (act === 'library') go('library', true);
+      else if (act === 'order') go('order', true);
+      else if (act === 'series') go('series', true);
     });
-    $('#ctaDesigner').addEventListener('click', function () {
-      state.identity = 'designer';
-      $$('.identity-btn').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-identity') === 'designer'); });
-      if (window.LX_STEPC) window.LX_STEPC.openSeries(); else { setView('studio'); buildStudio(); }
-    });
-    $('#btnStudioFromHome').addEventListener('click', function () { setView('studio'); buildStudio(); });
     $$('.canvas-tab').forEach(function (b) {
       b.addEventListener('click', function () { state.canvas = b.getAttribute('data-canvas'); renderMain(); });
     });
@@ -3365,7 +4213,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
       if (g) { setView('studio'); buildStudio(); }
     });
     $$('#cardVersionSeg .seg-btn').forEach(function (b) {
-      b.addEventListener('click', function () { state.cardVersion = b.getAttribute('data-version'); buildCard(); });
+      b.addEventListener('click', function () { state.cardVersion = b.getAttribute('data-version'); state.cardTouched = true; buildCard(); });
     });
     $('#btnCardPng').addEventListener('click', exportCardPng);
     $('#btnCardPrint').addEventListener('click', function () {
@@ -3383,6 +4231,176 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     });
   }
 
+  /* ---------- 登录与角色 ---------- */
+  var AUTH = { role: null, demo: false, demoFromLogin: false };
+  var ROLE_LABEL = { visitor: '游客', workshop: '作坊', designer: '设计师' };
+  var ROLE_HOME = { visitor: 'home', workshop: 'order', designer: 'series' };
+  var ROLE_NAV = {
+    visitor: ['home', 'studio', 'shop', 'card', 'library', 'orders', 'about'],
+    workshop: ['home', 'order', 'studio', 'shop', 'card', 'library', 'orders', 'about'],
+    designer: ['home', 'series', 'studio', 'shop', 'card', 'library', 'orders', 'about']
+  };
+  var K_ORDERS = 'lanxiaoran.orders.v1';
+
+  function randChars(len, set) {
+    var out = '', i, arr = new Uint8Array(len), ok = false;
+    try {
+      if (window.crypto && window.crypto.getRandomValues) { window.crypto.getRandomValues(arr); ok = true; }
+    } catch (e) { ok = false; }
+    for (i = 0; i < len; i++) out += set.charAt(ok ? arr[i] % set.length : Math.floor(Math.random() * set.length));
+    return out;
+  }
+  function makeCreds() {
+    var lower = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var digits = '0123456789';
+    var acc = 'lx_' + randChars(6, lower);
+    var body = randChars(6, letters) + randChars(2, digits);
+    var chars = body.split(''), i, j, t;
+    for (i = chars.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = chars[i]; chars[i] = chars[j]; chars[j] = t; }
+    return { user: acc, pass: chars.join('') };
+  }
+  function authError(msg) { var e = $('#authErr'); if (e) e.textContent = msg || ''; }
+  function fillCreds() {
+    var c = makeCreds(), u = $('#authUser'), p = $('#authPass');
+    if (u) { u.value = c.user; u.classList.remove('is-error'); }
+    if (p) { p.value = c.pass; p.classList.remove('is-error'); }
+    authError('');
+  }
+  function selectRole(role) {
+    AUTH.role = role || null;
+    $$('#authRoles .auth-role').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-role') === role); });
+  }
+  function openLogin() {
+    state.loggedIn = false; state.identity = 'visitor';
+    AUTH.role = null; AUTH.demo = false; AUTH.demoFromLogin = false;
+    document.body.classList.add('is-locked');
+    document.body.classList.remove('role-visitor', 'role-workshop', 'role-designer');
+    var sc = $('#loginScreen'); if (sc) sc.classList.add('is-open');
+    selectRole(null);
+    fillCreds();
+  }
+  function loginAs(role) {
+    AUTH.role = role; AUTH.demo = false; AUTH.demoFromLogin = false;
+    state.identity = role; state.loggedIn = true;
+    state.cardVersion = role === 'visitor' ? 'tourist' : 'workshop';
+    state.cardNo = null; state.libRole = role; state.libFilter = 'all';
+    document.body.classList.remove('is-locked');
+    ['visitor', 'workshop', 'designer'].forEach(function (r) { document.body.classList.toggle('role-' + r, r === role); });
+    var sc = $('#loginScreen'); if (sc) sc.classList.remove('is-open');
+    var u = $('#authUser'), p = $('#authPass');
+    if (u) { u.value = ''; u.classList.remove('is-error'); }
+    if (p) { p.value = ''; p.classList.remove('is-error'); }
+    authError('');
+    renderChrome();
+    go(ROLE_HOME[role], true);
+  }
+  function submitLogin() {
+    var u = $('#authUser'), p = $('#authPass');
+    var uv = u ? u.value : '', pv = p ? p.value : '';
+    if (!AUTH.role) {
+      var box = $('#authRoles');
+      if (box) { box.classList.add('auth-shake'); setTimeout(function () { box.classList.remove('auth-shake'); }, 420); }
+      authError('先选一个身份');
+      return;
+    }
+    if (!uv.trim() || !pv.trim()) {
+      if (u) u.classList.toggle('is-error', !uv.trim());
+      if (p) p.classList.toggle('is-error', !pv.trim());
+      authError('账号和密码填任意字符即可，不能为空');
+      return;
+    }
+    if (u) u.classList.remove('is-error');
+    if (p) p.classList.remove('is-error');
+    loginAs(AUTH.role);
+  }
+  function logout() {
+    state.loggedIn = false; state.identity = 'visitor';
+    AUTH.role = null; AUTH.demo = false; AUTH.demoFromLogin = false;
+    state.cardNo = null; state.cardVersion = null;
+    document.body.classList.add('is-locked');
+    document.body.classList.remove('role-visitor', 'role-workshop', 'role-designer');
+    var sc = $('#loginScreen'); if (sc) sc.classList.add('is-open');
+    selectRole(null); fillCreds();
+    if (location.hash) location.hash = '';
+  }
+  function defaultCardVersion() { return state.identity === 'visitor' ? 'tourist' : 'workshop'; }
+  function allowView(v) { return (ROLE_NAV[state.identity] || ROLE_NAV.visitor).indexOf(v) > -1; }
+  function pendingOrders() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(K_ORDERS) || '[]'), n = 0;
+      (arr || []).forEach(function (o) { if (o && o.status === '待接单') n++; });
+      return n;
+    } catch (e) { return 0; }
+  }
+  function renderChrome() {
+    var role = state.identity;
+    var badge = $('#roleBadge'); if (badge) badge.textContent = ROLE_LABEL[role] || '游客';
+    $$('.nav-btn').forEach(function (b) {
+      var v = b.getAttribute('data-view');
+      b.hidden = !allowView(v);
+      if (v === 'orders') b.textContent = role === 'workshop' ? '订单管理' : '我的订单';
+    });
+    var calib = $('#btnCalib'); if (calib) calib.hidden = role !== 'workshop';
+    var ot = $('#ordersTitle'); if (ot) ot.textContent = role === 'workshop' ? '订单管理' : '我的订单';
+    var w = $('#roleWelcome');
+    if (w) w.textContent = role === 'visitor' ? '你好，游客 · 3 步做一块方巾，或去小铺逛一圈'
+      : role === 'workshop' ? '你好，作坊 · 今天有 ' + pendingOrders() + ' 个待接单'
+      : '你好，设计师 · 去生成今天的 18 格';
+    var cta = $('#ctaMain');
+    if (cta) cta.textContent = role === 'workshop' ? '开一张定制单' : role === 'designer' ? '生成今天的 18 格' : '3 步做我的方巾';
+    if (window.LX_SHOP) { window.LX_SHOP.refreshBadge(); if (state.view === 'orders') window.LX_SHOP.buildOrders(); }
+    buildBench();
+  }
+  function go(v, force) {
+    if (!state.loggedIn) { openLogin(); return; }
+    if (!force && !AUTH.demo && !allowView(v)) {
+      toast('该功能属于' + (v === 'order' ? '作坊' : v === 'series' ? '设计师' : '对应') + '角色，退出后可切换身份');
+      v = ROLE_HOME[state.identity] || 'home';
+    }
+    if (v === 'card') { state.cardVersion = state.cardVersion || defaultCardVersion(); setView('card'); buildCard(); return; }
+    if (v === 'studio') { setView('studio'); buildStudio(); return; }
+    if (v === 'library') { setView('library'); buildLibrary(); return; }
+    if (v === 'about') { setView('about'); buildAbout(); return; }
+    if (v === 'shop') { setView('shop'); if (window.LX_SHOP) window.LX_SHOP.build(); return; }
+    if (v === 'orders') { setView('orders'); if (window.LX_SHOP) window.LX_SHOP.buildOrders(); return; }
+    if (v === 'order') { setView('order'); if (window.LX_STEPC) window.LX_STEPC.buildOrder(); return; }
+    if (v === 'series') { setView('series'); if (window.LX_STEPC) window.LX_STEPC.buildSeries(); return; }
+    setView('home'); buildHome();
+  }
+  function startDemo(fromLogin) {
+    if (fromLogin || !state.loggedIn) {
+      state.loggedIn = true; state.identity = 'visitor';
+      document.body.classList.remove('is-locked');
+      document.body.classList.add('role-visitor');
+      var sc = $('#loginScreen'); if (sc) sc.classList.remove('is-open');
+      renderChrome();
+      AUTH.demoFromLogin = true;
+    } else { AUTH.demoFromLogin = false; }
+    if (window.LX_SHOP && window.LX_SHOP.cartSnapshot) AUTH.demoCart = window.LX_SHOP.cartSnapshot();
+    AUTH.demo = true;
+    var run = function () { if (window.LX_STEPC && window.LX_STEPC.startDemo) window.LX_STEPC.startDemo(); else runDemo(); };
+    if (window.LX_STEPC) run(); else setTimeout(run, 0);
+  }
+  function demoRole(role) {
+    state.identity = role;
+    AUTH.demo = true;
+    document.body.classList.remove('role-visitor', 'role-workshop', 'role-designer');
+    document.body.classList.add('role-' + role);
+    renderChrome();
+  }
+  function onDemoEnd() {
+    if (!AUTH.demo) return;
+    AUTH.demo = false;
+    if (window.LX_SHOP && window.LX_SHOP.clearDemoOrders) window.LX_SHOP.clearDemoOrders();
+    try { if (window.LX_SHOP) window.LX_SHOP.closeCart(); } catch (e) {}
+    try { if (window.LX_SHOP && AUTH.demoCart !== undefined) window.LX_SHOP.restoreCart(AUTH.demoCart); } catch (e) {}
+    AUTH.demoCart = undefined;
+    try { var cm = document.querySelector('#checkoutModal'); if (cm) cm.classList.remove('is-open'); } catch (e) {}
+    if (AUTH.demoFromLogin) { AUTH.demoFromLogin = false; openLogin(); }
+    else { go(ROLE_HOME[state.identity] || 'home', true); }
+  }
+
   /* 对外接口（stepc.js 复用，避免重复造轮子） */
   window.LX_APP = {
     state: state, setView: setView, buildStudio: buildStudio, buildCard: buildCard,
@@ -3393,7 +4411,11 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     themeOf: themeOf, carrierOf: carrierOf, dipOf: dipOf, defaultsFor: defaultsFor,
     ensureParams: ensureParams, renderThumb: renderThumb, cardSteps: cardSteps,
     starText: starText, esc: esc, fmt: fmt, pct: pct, stamp: stamp, download: download,
-    openDrawer: openDrawer, buildHome: buildHome, loadAll: loadAll
+    openDrawer: openDrawer, buildHome: buildHome, loadAll: loadAll,
+    go: go, openLogin: openLogin, logout: logout, startDemo: startDemo, onDemoEnd: onDemoEnd,
+    allowView: allowView, renderChrome: renderChrome, selectRole: selectRole,
+    demoRole: demoRole, isDemo: function () { return !!AUTH.demo; }, buildBench: buildBench,
+    overlayFocus: overlayFocus, overlayBlur: overlayBlur
   };
 
   function init() {
@@ -3402,6 +4424,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     if (!state.gap) state.gap = themeOf(state.themeKey).gapBaseline;
     buildHome(); buildStudio(); buildInfer(); buildCard(); buildLibrary(); buildAbout();
     bind();
+    renderChrome();
     route();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -3409,6 +4432,488 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
 })();
 </script>
 <script>
+/* ---- shop.js ---- */
+/* 蓝小染 · shop.js —— 选购 / 购物袋 / 订单
+ * 依赖：data.js（LX_DATA.shop）、render.js（LX）、app.js（LX_APP）
+ * 纯静态：无网络请求、无支付、不收集个人信息。
+ */
+(function () {
+  'use strict';
+  var DATA = window.LX_DATA, LX = window.LX, APP = window.LX_APP;
+  if (!DATA || !DATA.shop || !LX || !APP) return;
+
+  var K_CART = 'lanxiaoran.cart.v1';
+  var K_ORDERS = 'lanxiaoran.orders.v1';
+  var S = { cart: [], carrier: 'all', theme: 'all', sort: 'rec', q: '', tab: 'all', open: false };
+  var priceCache = {};
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return APP.esc(s); }
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function money(v) { return '¥ ' + Number(v).toFixed(2); }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  function itemOf(id) {
+    var list = DATA.shop.items, i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function priceOf(it) {
+    var key = it.id + '|' + APP.state.calib.laborRate + '|' + APP.state.calib.lossRate;
+    if (priceCache[key]) return priceCache[key];
+    var t = APP.themeOf(it.themeKey);
+    var ctx = APP.ctxFor({
+      themeKey: it.themeKey, carrierKey: it.carrierKey, dipN: it.dipN, seed: it.seed,
+      gap: t.gapBaseline, symmetry: 2, params: APP.defaultsFor(t)
+    });
+    var c = LX.cost(t, ctx);
+    var labor = c.minutes / 60 * APP.state.calib.laborRate;
+    var sub = c.price.material + labor + c.price.energy;
+    var total = sub * (1 + APP.state.calib.lossRate / 100);
+    priceCache[key] = r2(total);
+    return priceCache[key];
+  }
+  function calc(subtotal) {
+    var f = DATA.shop.fulfillment;
+    var off = subtotal >= f.promo.threshold ? f.promo.off : 0;
+    var ship = subtotal >= f.freeShipAt ? 0 : f.shipFee;
+    return {
+      subtotal: r2(subtotal), off: off, ship: ship, payable: r2(subtotal - off + ship),
+      freeGap: r2(Math.max(0, f.freeShipAt - subtotal)),
+      promoGap: r2(Math.max(0, f.promo.threshold - subtotal))
+    };
+  }
+
+  /* ---------- 购物袋存储 ---------- */
+  function loadCart() {
+    var raw = read(K_CART, []);
+    S.cart = (Array.isArray(raw) ? raw : []).filter(function (x) { return x && itemOf(x.id) && x.qty > 0; });
+  }
+  function saveCart() { write(K_CART, S.cart); refreshBadge(); }
+  function qtyTotal() { return S.cart.reduce(function (a, x) { return a + x.qty; }, 0); }
+  function refreshBadge() {
+    var n = qtyTotal();
+    var b = $('#cartBadge'); if (b) { b.textContent = String(n); b.classList.toggle('is-zero', n === 0); }
+    var top = $('#cartCountTop'); if (top) top.textContent = String(n);
+  }
+  function flashAdded(btn) {
+    if (!btn || btn.getAttribute('data-flash')) return;
+    var old = btn.textContent;
+    btn.setAttribute('data-flash', '1');
+    btn.textContent = '已加入 ✓';
+    btn.classList.add('is-added');
+    setTimeout(function () {
+      btn.textContent = old;
+      btn.classList.remove('is-added');
+      btn.removeAttribute('data-flash');
+    }, 800);
+  }
+  function addToCart(id, btn) {
+    var it = itemOf(id); if (!it) return;
+    var row = null, i;
+    for (i = 0; i < S.cart.length; i++) if (S.cart[i].id === id) row = S.cart[i];
+    if (row) {
+      if (row.qty >= it.stock) { APP.toast('库存只剩 ' + it.stock + ' 件'); return; }
+      row.qty++;
+    } else S.cart.push({ id: id, qty: 1 });
+    saveCart();
+    flashAdded(btn);
+    APP.toast('已加入购物袋');
+    if (S.open) renderCart();
+  }
+
+  /* ---------- 商品卡 ---------- */
+  function thumbState(it) {
+    var t = APP.themeOf(it.themeKey);
+    return APP.ctxFor({
+      themeKey: it.themeKey, carrierKey: it.carrierKey, dipN: it.dipN, seed: it.seed,
+      gap: t.gapBaseline, symmetry: 2, params: APP.defaultsFor(t)
+    });
+  }
+  function drawThumb(cv, it) {
+    if (!cv || !it || cv.getAttribute('data-drawn')) return;
+    try { LX.render(cv, APP.themeOf(it.themeKey), thumbState(it), { thumb: true, watermark: false }); cv.setAttribute('data-drawn', '1'); } catch (e) {}
+  }
+  function cardHtml(it) {
+    var t = APP.themeOf(it.themeKey), c = APP.carrierOf(it.carrierKey), d = APP.dipOf(it.dipN);
+    var m = DATA.methods[it.method] || DATA.methods[t.primary];
+    return '<article class="shop-card" data-shop-item="' + it.id + '">' +
+      '<button class="shop-thumb" data-open-detail="' + it.id + '" aria-label="' + esc(it.name) + '">' +
+      '<canvas width="360" height="360" data-shopcanvas="' + it.id + '"></canvas><span class="shop-tag tag-' + esc(it.tag) + '">' + esc(it.tag) + '</span></button>' +
+      '<div class="shop-body"><button class="shop-name" data-open-detail="' + it.id + '">' + esc(it.name) + '</button>' +
+      '<div class="shop-meta">' + esc(t.name) + ' · ' + esc(m.name) + ' · ' + esc(d.name) + '（' + d.n + ' 遍）</div>' +
+      '<div class="shop-price">' + money(priceOf(it)) + '<i>按当前工艺系数实时计价</i></div>' +
+      '<div class="shop-stock">库存 ' + it.stock + ' · 约 ' + it.leadDays + ' 天做好</div>' +
+      '<div class="shop-actions"><button class="btn primary mini" data-add="' + it.id + '">加入购物袋</button>' +
+      '<button class="btn mini" data-rec="' + it.id + '">查看配方</button></div></div></article>';
+  }
+  function lazyDraw() {
+    var cvs = $$('#shopGrid canvas[data-shopcanvas]');
+    if (!cvs.length) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          drawThumb(en.target, itemOf(en.target.getAttribute('data-shopcanvas')));
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '560px' });
+      cvs.forEach(function (cv) { if (!cv.getAttribute('data-drawn')) io.observe(cv); });
+    }
+    setTimeout(function () {
+      cvs.forEach(function (cv) { if (!cv.getAttribute('data-drawn')) drawThumb(cv, itemOf(cv.getAttribute('data-shopcanvas'))); });
+    }, 500);
+  }
+
+  function filtered() {
+    var q = (S.q || '').trim().toLowerCase();
+    var list = DATA.shop.items.filter(function (it) {
+      if (S.carrier !== 'all' && it.carrierKey !== S.carrier) return false;
+      if (S.theme !== 'all' && it.themeKey !== S.theme) return false;
+      if (q) {
+        var t = APP.themeOf(it.themeKey);
+        if ((it.name + ' ' + t.name).toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if (S.sort === 'price-asc') list.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+    else if (S.sort === 'price-desc') list.sort(function (a, b) { return priceOf(b) - priceOf(a); });
+    return list;
+  }
+
+  function renderFilters() {
+    var carriers = [{ k: 'all', n: '全部' }].concat(DATA.carriers.map(function (c) { return { k: c.key, n: c.name }; }));
+    var themes = [{ k: 'all', n: '全部' }].concat(DATA.themes.map(function (t) { return { k: t.key, n: t.name }; }));
+    $('#shopFilters').innerHTML =
+      '<div class="shop-filter-row"><span class="shop-filter-label">载体</span><div class="chips">' +
+      carriers.map(function (c) { return '<button class="chip' + (S.carrier === c.k ? ' is-active' : '') + '" data-shopcarrier="' + c.k + '">' + c.n + '</button>'; }).join('') +
+      '</div></div>' +
+      '<div class="shop-filter-row"><span class="shop-filter-label">主题</span><div class="chips">' +
+      themes.map(function (t) { return '<button class="chip' + (S.theme === t.k ? ' is-active' : '') + '" data-shoptheme="' + t.k + '">' + t.n + '</button>'; }).join('') +
+      '</div></div>' +
+      '<div class="shop-filter-row shop-filter-bottom">' +
+      '<label class="mini-field">排序 <select id="shopSort">' +
+      [['rec', '推荐'], ['price-asc', '价格从低到高'], ['price-desc', '价格从高到低']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (S.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') + '</select></label>' +
+      '<input id="shopSearch" class="shop-search" type="search" placeholder="搜商品名或主题" value="' + esc(S.q) + '">' +
+      '</div>';
+    $$('#shopFilters [data-shopcarrier]').forEach(function (b) {
+      b.addEventListener('click', function () { S.carrier = b.getAttribute('data-shopcarrier'); renderFilters(); renderGrid(); });
+    });
+    $$('#shopFilters [data-shoptheme]').forEach(function (b) {
+      b.addEventListener('click', function () { S.theme = b.getAttribute('data-shoptheme'); renderFilters(); renderGrid(); });
+    });
+    var sort = $('#shopSort'); if (sort) sort.addEventListener('change', function () { S.sort = sort.value; renderGrid(); });
+    var search = $('#shopSearch');
+    if (search) {
+      search.addEventListener('input', function () { S.q = search.value; renderGrid(); });
+    }
+  }
+  function renderGrid() {
+    var list = filtered();
+    $('#shopGrid').innerHTML = list.map(cardHtml).join('');
+    $('#shopEmpty').classList.toggle('is-hidden', list.length > 0);
+    $$('#shopGrid [data-add]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); addToCart(b.getAttribute('data-add'), b); });
+    });
+    $$('#shopGrid [data-rec]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); toStudio(itemOf(b.getAttribute('data-rec'))); });
+    });
+    $$('#shopGrid [data-open-detail]').forEach(function (b) {
+      b.addEventListener('click', function () { openDetail(b.getAttribute('data-open-detail')); });
+    });
+    lazyDraw();
+  }
+
+  /* ---------- 商品详情 ---------- */
+  function openDetail(id) {
+    var it = itemOf(id); if (!it) return;
+    var t = APP.themeOf(it.themeKey), c = APP.carrierOf(it.carrierKey), d = APP.dipOf(it.dipN);
+    var m = DATA.methods[it.method] || DATA.methods[t.primary];
+    $('#shopDetailBody').innerHTML =
+      '<div class="detail-thumb"><canvas id="detailCanvas" width="420" height="420"></canvas></div>' +
+      '<h2 class="detail-name">' + esc(it.name) + '</h2>' +
+      '<p class="detail-story">' + esc(it.story) + '</p>' +
+      '<dl class="detail-spec"><dt>主题</dt><dd>' + esc(t.name) + '</dd><dt>载体</dt><dd>' + esc(c.name) + ' ' + c.w + '×' + c.h + 'mm</dd>' +
+      '<dt>遍数</dt><dd>' + d.n + ' 遍 ' + esc(d.name) + ' ' + d.base + '</dd><dt>主扎法</dt><dd>' + esc(m.name) + '</dd>' +
+      '<dt>扎结间距</dt><dd>' + t.gapBaseline + 'mm（基准）</dd><dt>价格</dt><dd>' + money(priceOf(it)) + '</dd></dl>' +
+      '<div class="detail-actions"><button class="btn primary" data-detail-add="' + it.id + '">加入购物袋</button>' +
+      '<button class="btn" data-detail-rec="' + it.id + '">去设计工坊改参数</button></div>';
+    $('#shopDetailMask').classList.remove('is-hidden');
+    $('#shopDetail').classList.remove('is-hidden');
+    drawThumb($('#detailCanvas'), it);
+    if (APP.overlayFocus) APP.overlayFocus($('#shopDetail'));
+    $('[data-detail-add]').addEventListener('click', function (e) { addToCart(it.id, e.currentTarget); });
+    $('[data-detail-rec]').addEventListener('click', function () { toStudio(it); });
+  }
+  function closeDetail() {
+    $('#shopDetailMask').classList.add('is-hidden');
+    $('#shopDetail').classList.add('is-hidden');
+    if (APP.overlayBlur) APP.overlayBlur();
+  }
+  function toStudio(it) {
+    if (!it) return;
+    var t = APP.themeOf(it.themeKey);
+    APP.applyRecipe({
+      themeKey: it.themeKey, carrierKey: it.carrierKey, dipN: it.dipN, seed: it.seed,
+      gap: t.gapBaseline, symmetry: 2, params: APP.defaultsFor(t)
+    });
+    closeDetail(); closeCart();
+    APP.setView('studio'); APP.buildStudio();
+    APP.toast('已把「' + it.name + '」的配方载入设计工坊');
+  }
+
+  /* ---------- 购物袋 ---------- */
+  function totals() {
+    var sub = 0;
+    S.cart.forEach(function (x) { var it = itemOf(x.id); if (it) sub += priceOf(it) * x.qty; });
+    var c = calc(sub);
+    c.qty = qtyTotal();
+    c.rows = S.cart.length;
+    return c;
+  }
+  function openCart() {
+    S.open = true;
+    renderCart();
+    $('#cartMask').classList.remove('is-hidden');
+    $('#cartDrawer').classList.remove('is-hidden');
+    if (APP.overlayFocus) APP.overlayFocus($('#cartDrawer'));
+  }
+  function closeCart() {
+    S.open = false;
+    $('#cartMask').classList.add('is-hidden');
+    $('#cartDrawer').classList.add('is-hidden');
+    if (APP.overlayBlur) APP.overlayBlur();
+  }
+  function renderCart() {
+    if (!S.cart.length) {
+      $('#cartBody').innerHTML = '<div class="cart-empty"><b>购物袋还是空的</b><p>去小铺挑一件扎染，成品都附工艺卡说明。</p><button class="btn primary" id="cartGoShop">去选购</button></div>';
+      $('#cartSummary').innerHTML = '';
+      var go = $('#cartGoShop');
+      if (go) go.addEventListener('click', function () { closeCart(); APP.go('shop'); });
+      return;
+    }
+    $('#cartBody').innerHTML = S.cart.map(function (x, i) {
+      var it = itemOf(x.id), t = APP.themeOf(it.themeKey), c = APP.carrierOf(it.carrierKey), d = APP.dipOf(it.dipN);
+      var p = priceOf(it);
+      return '<div class="cart-row" data-cart-row="' + x.id + '"><canvas class="cart-thumb" width="120" height="120" data-cartcanvas="' + x.id + '"></canvas>' +
+        '<div class="cart-info"><b>' + esc(it.name) + '</b><span>' + esc(t.name) + ' · ' + esc(c.name) + ' · ' + d.n + ' 遍</span>' +
+        '<span class="cart-unit">' + money(p) + ' / 件</span>' +
+        '<div class="cart-qty"><button class="mini-btn" data-dec="' + x.id + '">−</button><i>' + x.qty + '</i>' +
+        '<button class="mini-btn" data-inc="' + x.id + '"' + (x.qty >= it.stock ? ' disabled' : '') + '>＋</button>' +
+        '<span class="cart-sub">' + money(p * x.qty) + '</span></div></div>' +
+        '<button class="cart-remove" data-remove="' + x.id + '" aria-label="移除">×</button></div>';
+    }).join('');
+    $$('#cartBody [data-cartcanvas]').forEach(function (cv) { drawThumb(cv, itemOf(cv.getAttribute('data-cartcanvas'))); });
+    var t2 = totals();
+    $('#cartSummary').innerHTML =
+      '<div class="cart-line"><span>商品合计</span><b>' + money(t2.subtotal) + '</b></div>' +
+      '<div class="cart-line promo"><span>' + (t2.off ? '满减' : (t2.promoGap > 0 ? '再买 ' + money(t2.promoGap) + ' 可减 ' + DATA.shop.fulfillment.promo.off : '满减')) + '</span><b>' + (t2.off ? '−' + money(t2.off) : '−¥ 0.00') + '</b></div>' +
+      '<div class="cart-line ship"><span>运费' + (t2.ship ? '' : '（包邮）') + '</span><b>' + (t2.ship ? money(t2.ship) : '¥ 0.00') + '</b></div>' +
+      (t2.ship ? '<div class="cart-hint">再买 ' + money(t2.freeGap) + ' 包邮</div>' : '') +
+      '<div class="cart-line total"><span>应付合计</span><b>' + money(t2.payable) + '</b></div>' +
+      '<button class="btn primary cart-checkout" id="cartCheckout">去结算</button>';
+    $$('#cartBody [data-inc]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-inc'), row = S.cart.filter(function (y) { return y.id === id; })[0], it = itemOf(id);
+        if (!row || !it) return;
+        if (row.qty >= it.stock) { APP.toast('库存只剩 ' + it.stock + ' 件'); return; }
+        row.qty++; saveCart(); renderCart();
+      });
+    });
+    $$('#cartBody [data-dec]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-dec'), i = -1;
+        S.cart.forEach(function (y, k) { if (y.id === id) i = k; });
+        if (i < 0) return;
+        if (S.cart[i].qty <= 1) S.cart.splice(i, 1); else S.cart[i].qty--;
+        saveCart(); renderCart();
+      });
+    });
+    $$('#cartBody [data-remove]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-remove');
+        S.cart = S.cart.filter(function (y) { return y.id !== id; });
+        saveCart(); renderCart();
+      });
+    });
+    var co = $('#cartCheckout');
+    if (co) co.addEventListener('click', openCheckout);
+  }
+
+  /* ---------- 结算 ---------- */
+  function openCheckout() {
+    if (!S.cart.length) return;
+    var t = totals(), maxLead = 0;
+    S.cart.forEach(function (x) { var it = itemOf(x.id); if (it && it.leadDays > maxLead) maxLead = it.leadDays; });
+    $('#checkoutBody').innerHTML =
+      '<p class="checkout-line">共 <b>' + t.qty + '</b> 件</p>' +
+      '<p class="checkout-line">应付合计 <b class="checkout-total">' + money(t.payable) + '</b></p>' +
+      '<p class="checkout-line">预计制作周期：约 ' + maxLead + '–' + (maxLead + 2) + ' 天做好</p>' +
+      '<p class="checkout-note">不收集姓名、电话与地址，本页不发起支付。</p>';
+    $('#checkoutModal').classList.add('is-open');
+    $('#checkoutMask').classList.add('open');
+    if (APP.overlayFocus) APP.overlayFocus($('#checkoutModal'));
+  }
+  function closeCheckout() {
+    $('#checkoutModal').classList.remove('is-open');
+    $('#checkoutMask').classList.remove('open');
+    if (APP.overlayBlur) APP.overlayBlur();
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function orderNo() {
+    var d = new Date(), chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789', s = '', i, arr = new Uint8Array(4), ok = false;
+    try { if (window.crypto && crypto.getRandomValues) { crypto.getRandomValues(arr); ok = true; } } catch (e) {}
+    for (i = 0; i < 4; i++) s += chars.charAt(ok ? arr[i] % chars.length : Math.floor(Math.random() * chars.length));
+    return 'LX' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + s;
+  }
+  function nowText() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function confirmOrder() {
+    if (!S.cart.length) return;
+    var t = totals();
+    var items = S.cart.map(function (x) {
+      var it = itemOf(x.id), c = APP.carrierOf(it.carrierKey), th = APP.themeOf(it.themeKey), d = APP.dipOf(it.dipN);
+      return { id: it.id, name: it.name, price: priceOf(it), qty: x.qty, carrierName: c.name, themeName: th.name, dipName: d.name };
+    });
+    var order = { orderNo: orderNo(), items: items, total: t.payable, status: '待接单', createdAt: nowText(), role: APP.state.identity, demo: APP.isDemo ? APP.isDemo() : false };
+    var arr = read(K_ORDERS, []); if (!Array.isArray(arr)) arr = [];
+    arr.unshift(order);
+    write(K_ORDERS, arr);
+    S.cart = []; saveCart();
+    closeCheckout(); closeCart();
+    APP.toast('下单成功 · 订单号 ' + order.orderNo);
+    APP.go('orders');
+    buildOrders();
+  }
+
+  /* ---------- 订单 ---------- */
+  var STATUS = ['待接单', '制作中', '已完成', '已取消'];
+  function statusClass(s) { return s === '待接单' ? 'st-pending' : s === '制作中' ? 'st-making' : s === '已完成' ? 'st-done' : 'st-cancel'; }
+  function clearDemoOrders() {
+    var arr = readOrders();
+    var keep = arr.filter(function (o) { return !o.demo; });
+    if (keep.length !== arr.length) write(K_ORDERS, keep);
+  }
+  function readOrders() { var a = read(K_ORDERS, []); return Array.isArray(a) ? a.filter(function (o) { return o && o.orderNo; }) : []; }
+  function writeOrders(a) { write(K_ORDERS, a); }
+  function setStatus(no, st) {
+    var arr = readOrders();
+    arr.forEach(function (o) { if (o.orderNo === no) o.status = st; });
+    writeOrders(arr);
+  }
+  function buildOrders() {
+    var all = readOrders(), role = APP.state.identity;
+    var mine = role === 'workshop' ? all : all.filter(function (o) { return o.role === role; });
+    var host = $('#ordersBody'); if (!host) return;
+    var tabs = $('#ordersTabs');
+    if (role === 'workshop') {
+      tabs.classList.remove('is-hidden');
+      tabs.innerHTML = [{ k: 'all', n: '全部' }].concat(STATUS.map(function (s) { return { k: s, n: s }; })).map(function (x) {
+        var n = x.k === 'all' ? mine.length : mine.filter(function (o) { return o.status === x.k; }).length;
+        return '<button class="chip' + (S.tab === x.k ? ' is-active' : '') + '" data-otab="' + x.k + '">' + x.n + '（' + n + '）</button>';
+      }).join('');
+      $$('#ordersTabs [data-otab]').forEach(function (b) {
+        b.addEventListener('click', function () { S.tab = b.getAttribute('data-otab'); buildOrders(); });
+      });
+    } else {
+      tabs.classList.add('is-hidden');
+      tabs.innerHTML = '';
+      S.tab = 'all';
+    }
+    var list = S.tab === 'all' ? mine : mine.filter(function (o) { return o.status === S.tab; });
+    if (!list.length) {
+      host.innerHTML = '<div class="orders-empty"><b>还没有订单</b><p>去小铺挑一件扎染吧，下单后这里能看到状态。</p><button class="btn primary" id="ordersGoShop">去选购</button></div>';
+      var g = $('#ordersGoShop'); if (g) g.addEventListener('click', function () { APP.go('shop'); });
+      return;
+    }
+    host.innerHTML = list.map(function (o) {
+      var canCancel = o.status === '待接单' || o.status === '制作中';
+      var actions = '';
+      if (role === 'workshop') {
+        if (o.status === '待接单') actions += '<button class="btn primary mini" data-act="accept" data-no="' + o.orderNo + '">接单</button>';
+        if (o.status === '制作中') actions += '<button class="btn primary mini" data-act="finish" data-no="' + o.orderNo + '">完成制作</button>';
+        if (canCancel) actions += '<button class="btn mini" data-act="cancel" data-no="' + o.orderNo + '">取消</button>';
+      } else if (o.status === '待接单') {
+        actions += '<button class="btn mini" data-act="cancel" data-no="' + o.orderNo + '">取消订单</button>';
+      }
+      return '<article class="order-card"><div class="order-top"><div><b class="order-no">' + esc(o.orderNo) + '</b><span class="order-time">' + esc(o.createdAt) + '</span></div>' +
+        '<span class="order-st ' + statusClass(o.status) + '">' + esc(o.status) + '</span></div>' +
+        '<ul class="order-items">' + o.items.map(function (x) {
+          return '<li><span>' + esc(x.name) + ' × ' + x.qty + '</span><i>' + money(x.price) + '</i></li>';
+        }).join('') + '</ul>' +
+        '<div class="order-bottom"><span>合计 <b>' + money(o.total) + '</b></span><div class="order-actions">' + actions + '</div></div></article>';
+    }).join('');
+    $$('#ordersBody [data-act]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-act'), no = b.getAttribute('data-no');
+        if (act === 'accept') { setStatus(no, '制作中'); buildOrders(); APP.toast('已接单，转入制作中'); return; }
+        if (act === 'finish') { setStatus(no, '已完成'); buildOrders(); APP.toast('已完成制作'); return; }
+        if (act === 'cancel') {
+          if (!b.classList.contains('armed')) {
+            b.classList.add('armed'); b.textContent = '再点一次确认';
+            setTimeout(function () { if (b) { b.classList.remove('armed'); b.textContent = role === 'workshop' ? '取消' : '取消订单'; } }, 3200);
+            return;
+          }
+          setStatus(no, '已取消'); buildOrders(); APP.toast('订单已取消');
+        }
+      });
+    });
+  }
+
+  /* ---------- 绑定 ---------- */
+  function bind() {
+    var entry = $('#btnCart'); if (entry) entry.addEventListener('click', function () { if (S.open) closeCart(); else openCart(); });
+    var top = $('#btnCartTop'); if (top) top.addEventListener('click', openCart);
+    var cm = $('#cartMask'); if (cm) cm.addEventListener('click', closeCart);
+    var cc = $('#cartClose'); if (cc) cc.addEventListener('click', closeCart);
+    var dm = $('#shopDetailMask'); if (dm) dm.addEventListener('click', closeDetail);
+    var dc = $('#shopDetailClose'); if (dc) dc.addEventListener('click', closeDetail);
+    var chm = $('#checkoutMask'); if (chm) chm.addEventListener('click', closeCheckout);
+    var chc = $('#checkoutCancel'); if (chc) chc.addEventListener('click', closeCheckout);
+    var chok = $('#checkoutConfirm'); if (chok) chok.addEventListener('click', confirmOrder);
+    var reset = $('#shopReset'); if (reset) reset.addEventListener('click', function () {
+      S.carrier = 'all'; S.theme = 'all'; S.q = ''; S.sort = 'rec';
+      renderFilters(); renderGrid();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('#checkoutModal').classList.contains('is-open') === false) { closeCheckout(); return; }
+      if (!$('#shopDetail').classList.contains('is-hidden')) { closeDetail(); return; }
+      if (!$('#cartDrawer').classList.contains('is-hidden')) closeCart();
+    });
+    loadCart();
+    refreshBadge();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+
+  window.LX_SHOP = {
+    build: function () { loadCart(); var intro = $('#shopIntro'); if (intro) intro.textContent = DATA.shop.intro; renderFilters(); renderGrid(); refreshBadge(); },
+    buildOrders: buildOrders,
+    openCart: openCart, closeCart: closeCart,
+    add: addToCart, calc: calc, priceOf: priceOf, refreshBadge: refreshBadge,
+    totals: totals, confirmOrder: confirmOrder, clearDemoOrders: clearDemoOrders,
+    cartSnapshot: function () { return JSON.stringify(S.cart); },
+    restoreCart: function (raw) {
+      try {
+        var arr = JSON.parse(raw || '[]');
+        S.cart = (Array.isArray(arr) ? arr : []).filter(function (x) { return x && itemOf(x.id) && x.qty > 0; });
+        saveCart();
+        if (S.open) renderCart();
+      } catch (e) {}
+    },
+    _state: S
+  };
+})();
+</script>
+<script>
+/* ---- stepc.js ---- */
 /* 蓝小染 · stepc.js —— 游客 3 步向导 / 作坊定制单 / 设计师系列 / 演示模式
  * 依赖：data.js（LX_DATA）、render.js（LX）、app.js（LX_APP）
  * 普通 script，无外链；所有数字取自 01/02 与 data.js，不另造。
@@ -3600,7 +5105,6 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     return { c: c, k: k, minutes: minutes, labor: labor, material: material, energy: energy, subtotal: subtotal, loss: loss, per: per, total: per * S.order.qty };
   }
   function buildOrder() {
-    setIdentity('workshop');
     var t = APP.themeOf(S.order.themeKey), q = quoteFor();
     if (!S.order.due) {
       var d = new Date(); d.setDate(d.getDate() + DATA.order.dueDays);
@@ -3702,13 +5206,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     });
   }
 
-  /* 身份高亮：进定制单自动“作坊”，进系列自动“设计师” */
-  function setIdentity(k) {
-    if (APP.state) APP.state.identity = k;
-    $$('.identity-btn').forEach(function (x) {
-      x.classList.toggle('is-active', x.getAttribute('data-identity') === k);
-    });
-  }
+  /* 角色由登录体系管理，本文件不再切换身份 */
 
   /* ================= 设计师：系列 ================= */
   function openSeries() {
@@ -3782,7 +5280,6 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     };
   }
   function buildSeries() {
-    setIdentity('designer');
     if (!S.series.items.length) initSeries();
     var toolbar = $('#seriesToolbar');
     toolbar.innerHTML =
@@ -3930,52 +5427,63 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
 
   /* ================= 演示模式（按 03 的 7 幕） ================= */
   var ACTS = [
-    { act: '第 1 幕', title: '开场：我们不做“像扎染的图”', target: '#themeCards',
-      text: '首页 2×3 主题墙 + 三个入口。鼠标缓慢划过主题卡：别人用 AI 画扎染，我们让 AI 交出扎法——每个纹样都由扎法配方算出来，能反推回怎么扎。',
-      run: function () { APP.setView('home'); } },
-    { act: '第 2 幕', title: '游客：3 步出一块方巾', target: '#wizard',
-      text: '点「3 步做我的方巾」→ 选「苍山雪」→ 选「50×50 棉白方巾」→ 拖两个旋钮：扎结间距 12mm、对称重数 4 重 → 点「生成方案」。',
-      run: function () { APP.setView('home'); openWizard(); S.wiz.step = 1; buildWiz(); } },
-    { act: '第 3 幕', title: '关键差异：旋钮一改，工艺跟着改', target: '#studioPanel',
-      text: '设计工坊：把扎结间距从 8mm 拉到 12mm，条纹变疏、线量与工时同步下降；点「反推扎法」，勾 5 个肉眼特征，得 Top-3 扎法与判定依据。',
+    { act: '第 1 幕', title: '开场：欢迎条 + 主题墙', target: '#themeCards',
+      text: '首页顶部是角色欢迎条与角色工作台，下面是 2×3 主题墙：苍山雪、洱海月、蝴蝶泉、白族照壁、上关花、风花雪月。别人用 AI 画“像扎染的图”，我们让 AI 交出扎法——纹样 = f(扎法, 参数)，能反推回怎么扎。',
+      run: function () { APP.demoRole('visitor'); APP.setView('home'); APP.buildHome(); } },
+    { act: '第 2 幕', title: '设计工坊：参数就是工序', target: '#studioPanel',
+      text: '点「3 步做方巾」进工坊：选「苍山雪」、载体「50×50 方巾」、对称重数 4 重，把扎结间距从 8mm 拉到 12mm——圈数、线量与工时同步下降；拖任一条参数滑块，画布 100ms 内重绘。',
       run: function () {
-        closeWizard();
+        APP.demoRole('visitor');
         var t = APP.themeOf('cangshan');
         APP.state.themeKey = 'cangshan'; APP.state.carrierKey = 'scarf'; APP.state.symmetry = 4;
         APP.ensureParams(t); APP.state.gap = 12; APP.state.cardNo = null;
         APP.setView('studio'); APP.buildStudio();
         APP.state.panel = 'params'; APP.renderMain();
       } },
-    { act: '第 4 幕', title: '工艺卡：能贴到染缸边的一张纸', target: '#cardSheet',
-      text: '点「生成工艺卡」：A4 竖版一页，含编号、扎法步骤、施工量（线长/圈数/包豆/夹点/缝线实时算）、遍数与色阶、工时、报价，一页可打印、可导出 PNG。',
+    { act: '第 3 幕', title: '反推扎法：从肉眼特征倒推工序', target: '#panel-infer',
+      text: '点「反推扎法」：勾 5 个肉眼特征（条纹疏密、边缘软硬、点状留白、晕染层次、对称与否），19 条映射打分后给出 Top-3 扎法与判定依据——图上看到的每个特征，都能对回手上的动作。',
       run: function () {
-        APP.state.themeKey = 'cangshan'; APP.state.gap = 12; APP.state.cardVersion = 'tourist';
+        APP.setView('studio'); APP.buildStudio();
+        APP.state.panel = 'infer'; APP.renderMain(); APP.buildInfer();
+      } },
+    { act: '第 4 幕', title: '浸染 3 遍：色阶与工时一起算', target: '#dipLabel',
+      text: '浸染遍数从 1 拉到 4：月白蓝 → 洱海蓝 → 靛青 → 藏青，色阶与 hex 就写在滑块下方；默认 3 遍靛青，浸 3 min、氧化 5 min 一遍，工时与报价随遍数实时加。',
+      run: function () {
+        APP.state.dipN = 3;
+        APP.setView('studio'); APP.buildStudio();
+        APP.state.panel = 'params'; APP.renderMain();
+      } },
+    { act: '第 5 幕', title: '导出工艺卡：能贴到染缸边的一张纸', target: '#cardSheet',
+      text: '点「生成工艺卡」：A4 竖版一页，含编号、扎法步骤、施工量（线长/圈数/包豆/夹点/缝线实时算）、遍数与色阶、工时与报价；可打印，也可「导出工艺卡 PNG」带走。',
+      run: function () {
+        APP.state.themeKey = 'cangshan'; APP.state.gap = 12; APP.state.dipN = 3;
+        APP.state.cardVersion = 'tourist';
         APP.ensureParams(APP.themeOf('cangshan'));
         APP.buildCard(); APP.setView('card');
       } },
-    { act: '第 5 幕', title: '同一条配方，换个身份继续用', target: '#orderForm',
-      text: '切「作坊」→「新定制单」：数量 20、尺寸 180×35、主题「洱海月」→ 报价展开到每一行；把工时单价 45 改成 60，合计实时跳。再切「设计师」。',
+    { act: '第 6 幕', title: '切到作坊：定制单与逐行报价', target: '#orderForm',
+      text: '演示中可临时切角色：作坊 →「新定制单」，主题「洱海月」、尺寸 180×35、数量 20，报价展开到每一行；把工时单价 45 改成 60，合计立刻跳；接单后到「订单管理」流转状态。',
       run: function () {
-        APP.state.identity = 'workshop';
-        $$('.identity-btn').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-identity') === 'workshop'); });
+        APP.demoRole('workshop');
         S.order.themeKey = 'erhai'; S.order.carrierKey = 'shawl'; S.order.qty = 20; S.order.batchK = null;
         openOrder();
       } },
-    { act: '第 6 幕', title: '产品预览与商品化', target: '#seriesGrid',
-      text: '设计师「系列生成」：18 格变体一屏挑；锁定满意格、重新随机其余；选 4 个 → 切「帆布包 / 抱枕」看贴合 →「生成商品文案」只写材质、扎法、遍数、尺寸。',
+    { act: '第 7 幕', title: '切回游客：小铺加购、结算下单', target: '#ordersBody',
+      text: '切回游客逛「扎染小铺」：14 款成品都带配方，加一件到购物袋 →「去结算」→「确认下单」，生成订单号并跳到「我的订单」，状态从「待接单」开始流转。蓝小染：让 AI 交出扎法，也交出能带走的成品。',
       run: function () {
-        APP.state.identity = 'designer';
-        $$('.identity-btn').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-identity') === 'designer'); });
-        openSeries();
-        S.series.selected = S.series.items.slice(0, 4).map(function (x) { return x.id; });
-        S.series.carrierKey = 'tote';
-        buildSeries();
-      } },
-    { act: '第 7 幕', title: '收尾：作品库与二维码', target: '#libGrid',
-      text: '点「作品库」：作品与配方都留在本地，断网也能用；扫码（分享页）就能带走一份配方。蓝小染：让 AI 交出扎法，不只是交出图。',
-      run: function () {
-        APP.saveWork(true);
-        APP.setView('library'); APP.buildLibrary();
+        APP.demoRole('visitor');
+        APP.go('shop', true);
+        try {
+          var b = document.querySelector('[data-add="SP01"]');
+          if (b) b.click();
+          if (window.LX_SHOP) window.LX_SHOP.openCart();
+        } catch (e) {}
+        setTimeout(function () {
+          try { var co = document.querySelector('#cartCheckout'); if (co) co.click(); } catch (e) {}
+          setTimeout(function () {
+            try { var ok = document.querySelector('#checkoutConfirm'); if (ok) ok.click(); } catch (e) {}
+          }, 280);
+        }, 420);
       } }
   ];
   function startDemo() {
@@ -4002,7 +5510,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
   function nextAct(dir) {
     var i = S.demo.i + dir;
     if (i < 0) i = 0;
-    if (i >= ACTS.length) { i = ACTS.length - 1; }
+    if (i >= ACTS.length) { stopDemo(); return; }
     S.demo.i = i;
     applyAct(i);
   }
@@ -4012,6 +5520,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = LX_DATA;
     $('#demoBar').classList.add('is-hidden');
     document.body.classList.remove('demo-on');
     $$('.demo-hl').forEach(function (n) { n.classList.remove('demo-hl'); });
+    try { closeWizard(); } catch (e) {}
+    if (window.LX_APP && window.LX_APP.onDemoEnd) window.LX_APP.onDemoEnd();
   }
   function samplePlan() {
     var t = APP.themeOf('cangshan');
